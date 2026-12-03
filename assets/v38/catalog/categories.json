@@ -1,0 +1,631 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Matbaa",
+      "key": "Matbaa",
+      "title": "MATBAA & KURUMSAL BASKI",
+      "cols": [
+        [
+          "Kartvizitler",
+          [
+            "Standart Kartvizit",
+            "Sıvama Kartvizit",
+            "Kabartma Lak Kartvizit",
+            "Özel Kesim Kartvizit",
+            "Kraft Kartvizit"
+          ]
+        ],
+        [
+          "Tanıtım Baskıları",
+          [
+            "Broşür",
+            "El İlanı",
+            "Katalog",
+            "Dergi",
+            "Kitapçık",
+            "Poster / Afiş"
+          ]
+        ],
+        [
+          "Kurumsal Evrak",
+          [
+            "Antetli Kâğıt",
+            "Diplomat Zarf",
+            "Pencereli Zarf",
+            "Sunum Dosyası",
+            "Fatura / İrsaliye",
+            "Makbuz"
+          ]
+        ],
+        [
+          "Ofis & Kırtasiye",
+          [
+            "Bloknot",
+            "Spiralli Defter",
+            "Masa Takvimi",
+            "Duvar Takvimi",
+            "Kitap Ayracı",
+            "Davetiye"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Tabela & Reklam",
+      "key": "Tabela & Reklam",
+      "title": "TABELA & REKLAM",
+      "cols": [
+        [
+          "Tabela Çözümleri",
+          [
+            "Işıklı Tabela",
+            "Işıksız Tabela",
+            "LED Neon Tabela",
+            "Totem Tabela",
+            "Yönlendirme Tabelası"
+          ]
+        ],
+        [
+          "Kutu Harf & Cephe",
+          [
+            "Paslanmaz Kutu Harf",
+            "Alüminyum Kutu Harf",
+            "Pleksi Kutu Harf",
+            "Cephe Giydirme",
+            "Kompozit Panel"
+          ]
+        ],
+        [
+          "Dijital Baskı",
+          [
+            "Folyo Baskı",
+            "One Way Vision",
+            "Branda / Vinil",
+            "Mesh Branda",
+            "Cam Kumlama Folyosu"
+          ]
+        ],
+        [
+          "İç & Dış Mekân",
+          [
+            "Foreks Baskı",
+            "Dekota Pano",
+            "Roll-up Banner",
+            "X Banner",
+            "Billboard / Afiş",
+            "Mağaza Camı Uygulaması"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Ambalaj",
+      "key": "Ambalaj",
+      "title": "AMBALAJ & KUTU",
+      "cols": [
+        [
+          "Kutu Çeşitleri",
+          [
+            "Karton Kutu",
+            "Özel Tasarım Kutu",
+            "Oluklu Kargo Kutusu",
+            "Kilitli Kutu",
+            "Hediye Kutusu"
+          ]
+        ],
+        [
+          "Çantalar",
+          [
+            "Kraft Çanta",
+            "Baskılı Kâğıt Çanta",
+            "Karton Çanta",
+            "Bez Çanta",
+            "Baskılı Poşet"
+          ]
+        ],
+        [
+          "Gıda Ambalajı",
+          [
+            "Hamburger Kutusu",
+            "Pizza Kutusu",
+            "Pasta / Tatlı Kutusu",
+            "Sushi Kutusu",
+            "Gıda Sargı Kâğıdı"
+          ]
+        ],
+        [
+          "Tamamlayıcı Ürünler",
+          [
+            "Baskılı Koli Bandı",
+            "Ambalaj Kuşağı",
+            "Kutu İçi Kart",
+            "Koruyucu Dolgu",
+            "Teşekkür Kartı"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Etiket / Sticker",
+      "key": "Etiket / Sticker",
+      "title": "ETİKET & STICKER",
+      "cols": [
+        [
+          "Kâğıt Etiketler",
+          [
+            "Kuşe Etiket",
+            "Termal Etiket",
+            "Kraft Etiket",
+            "Barkod Etiketi"
+          ]
+        ],
+        [
+          "Özel Etiketler",
+          [
+            "Şeffaf Etiket",
+            "Metalize Etiket",
+            "Suya Dayanıklı Etiket",
+            "UV DTF Etiket"
+          ]
+        ],
+        [
+          "Kesim & Format",
+          [
+            "Rulo Etiket",
+            "Tabaka Sticker",
+            "Özel Kesim Sticker",
+            "Yuvarlak Sticker",
+            "Kare Sticker"
+          ]
+        ],
+        [
+          "Kullanım Alanları",
+          [
+            "Ürün Etiketi",
+            "Kavanoz Etiketi",
+            "Şişe Etiketi",
+            "Kargo Etiketi",
+            "Güvenlik Etiketi"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Promosyon",
+      "key": "Promosyon",
+      "title": "PROMOSYON ÜRÜNLERİ",
+      "cols": [
+        [
+          "Yazı & Ofis",
+          [
+            "Baskılı Kalem",
+            "Ajanda",
+            "Defter",
+            "Masa Seti",
+            "Yapışkanlı Notluk"
+          ]
+        ],
+        [
+          "İçecek & Günlük",
+          [
+            "Baskılı Kupa",
+            "Termos",
+            "Matara",
+            "Bardak Altlığı",
+            "Anahtarlık"
+          ]
+        ],
+        [
+          "Teknoloji",
+          [
+            "USB Bellek",
+            "Powerbank",
+            "Telefon Standı",
+            "Mouse Pad",
+            "Kablosuz Şarj Ünitesi"
+          ]
+        ],
+        [
+          "Kurumsal Hediyeler",
+          [
+            "Hediye Seti",
+            "Özel Kutulu Set",
+            "Rozet",
+            "Plaket",
+            "Bez Çanta"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Tekstil Baskı",
+      "key": "Tekstil Baskı",
+      "title": "TEKSTİL & GİYİM",
+      "cols": [
+        [
+          "Üst Giyim",
+          [
+            "Baskılı Tişört",
+            "Polo Yaka Tişört",
+            "Sweatshirt",
+            "Hoodie"
+          ]
+        ],
+        [
+          "İş Kıyafetleri",
+          [
+            "İş Önlüğü",
+            "Personel Tişörtü",
+            "Yelek",
+            "Şef Ceketi",
+            "Reflektörlü Yelek"
+          ]
+        ],
+        [
+          "Aksesuar",
+          [
+            "Şapka",
+            "Bez Çanta",
+            "Boyunluk",
+            "Bandana"
+          ]
+        ],
+        [
+          "Baskı Teknikleri",
+          [
+            "DTF Baskı",
+            "Serigrafi Baskı",
+            "Nakış İşleme",
+            "Transfer Baskı"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Restoran & Kafe",
+      "key": "Restoran & Kafe",
+      "title": "RESTORAN & KAFE",
+      "cols": [
+        [
+          "Menü & Sunum",
+          [
+            "Kâğıt Menü",
+            "Laminasyonlu Menü",
+            "QR Menü Kartı",
+            "Amerikan Servis",
+            "Masa Üstü Menü"
+          ]
+        ],
+        [
+          "Paket Servis",
+          [
+            "Karton Bardak",
+            "Bardak Taşıyıcı",
+            "Hamburger Kutusu",
+            "Pizza Kutusu",
+            "Paket Servis Çantası"
+          ]
+        ],
+        [
+          "Masa Ürünleri",
+          [
+            "Baskılı Peçete",
+            "Islak Mendil",
+            "Bardak Altlığı",
+            "Masa Numarası"
+          ]
+        ],
+        [
+          "Marka Görünürlüğü",
+          [
+            "Cam Sticker",
+            "Kapı Saatliği",
+            "Duvar Grafik Baskı",
+            "Önlük Baskısı"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Araç Giydirme",
+      "key": "Araç Giydirme",
+      "title": "ARAÇ GİYDİRME",
+      "cols": [
+        [
+          "Araç Kaplama",
+          [
+            "Komple Araç Giydirme",
+            "Kısmi Araç Giydirme",
+            "Kaput & Yan Panel Baskısı"
+          ]
+        ],
+        [
+          "Ticari Filolar",
+          [
+            "Kurye Motoru Giydirme",
+            "Panelvan Giydirme",
+            "Kamyonet Giydirme",
+            "Filo Uygulaması"
+          ]
+        ],
+        [
+          "Detay Uygulamalar",
+          [
+            "Araç Cam Folyo",
+            "Manyetik Araç Reklamı",
+            "Reflektif Yazı",
+            "Kesim Folyo"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Fuar & Etkinlik",
+      "key": "Fuar & Etkinlik",
+      "title": "FUAR & ETKİNLİK",
+      "cols": [
+        [
+          "Fuar Standları",
+          [
+            "Örümcek Stand",
+            "Roll-up",
+            "X Banner",
+            "Stand Arkası Baskı"
+          ]
+        ],
+        [
+          "Etkinlik Baskıları",
+          [
+            "Yelken Bayrak",
+            "Kırlangıç Bayrak",
+            "Yönlendirme Panosu",
+            "Sahne Arkası Baskı"
+          ]
+        ],
+        [
+          "Katılımcı Ürünleri",
+          [
+            "Yaka Kartı",
+            "Boyun İpi",
+            "Davet / Bilet",
+            "Tanıtım Broşürü"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Sektörel Hazır Paketler",
+      "key": "Sektörel Paketler",
+      "title": "SEKTÖREL HAZIR PAKETLER",
+      "cols": [
+        [
+          "Yiyecek & İçecek",
+          [
+            "Kafe Açılış Paketi",
+            "Restoran Açılış Paketi",
+            "Pastane & Fırın Paketi",
+            "Paket Servis Paketi",
+            "Food Truck Paketi"
+          ]
+        ],
+        [
+          "Perakende & Hizmet",
+          [
+            "Mağaza Açılış Paketi",
+            "Emlak Ofisi Paketi",
+            "Kuaför & Berber Paketi",
+            "Güzellik Salonu Paketi",
+            "Oto Servis Paketi"
+          ]
+        ],
+        [
+          "Sağlık & Eğitim",
+          [
+            "Klinik & Muayenehane Paketi",
+            "Diş Kliniği Paketi",
+            "Özel Eğitim Kurumu Paketi",
+            "Spor Salonu Paketi"
+          ]
+        ],
+        [
+          "Dijital Ticaret",
+          [
+            "E-Ticaret Başlangıç Paketi",
+            "Butik Marka Paketi",
+            "Kozmetik Marka Paketi",
+            "Ürün Lansman Paketi"
+          ]
+        ],
+        [
+          "Kurumsal & Etkinlik",
+          [
+            "Yeni İşletme Paketi",
+            "Kurumsal Kimlik Paketi",
+            "Fuar Katılım Paketi",
+            "Otel & Pansiyon Paketi",
+            "Emlak Proje Tanıtım Paketi"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Tasarım Merkezi",
+      "key": "Tasarım Merkezi",
+      "title": "TASARIM & KURUMSAL",
+      "cols": [
+        [
+          "Grafik Tasarım",
+          [
+            "Logo Tasarımı",
+            "Kurumsal Kimlik",
+            "Katalog Tasarımı",
+            "Ambalaj Tasarımı"
+          ]
+        ],
+        [
+          "Baskıya Hazırlık",
+          [
+            "Baskı Dosyası Kontrolü",
+            "Vektörel Çizim",
+            "Renk / Taşma Payı Düzenleme"
+          ]
+        ],
+        [
+          "Dijital Destek",
+          [
+            "QR Kart Tasarımı",
+            "Sosyal Medya Görseli",
+            "Reklam Kampanya Tasarımı"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Dijital Baskı & Dekorasyon",
+      "key": "Dijital & Dekoratif Baskı",
+      "title": "DİJİTAL BASKI & DEKORASYON",
+      "cols": [
+        [
+          "İç Mekân Dekorasyon",
+          [
+            "Özel Duvar Kâğıdı",
+            "Duvar Grafiği",
+            "Kanvas Tablo",
+            "Çerçeveli Poster",
+            "Dekoratif Pano"
+          ]
+        ],
+        [
+          "Cam & Vitrin",
+          [
+            "Cam Folyo",
+            "Kumlama Folyo",
+            "Vitrin Yazısı",
+            "Cam Üzeri UV Baskı"
+          ]
+        ],
+        [
+          "Levha & Panel",
+          [
+            "Pleksi UV Baskı",
+            "Ahşap Üzeri UV Baskı",
+            "Alüminyum Kompozit Baskı",
+            "Foreks Baskı"
+          ]
+        ],
+        [
+          "Fotoğraf Ürünleri",
+          [
+            "Fotoğraf Baskısı",
+            "Fotoğraf Albümü",
+            "Foto Blok",
+            "Mıknatıslı Fotoğraf"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Kaşe, Kart & Kimlik",
+      "key": "Kaşe & Kart",
+      "title": "KAŞE, KART & KİMLİK",
+      "cols": [
+        [
+          "Kaşe Çözümleri",
+          [
+            "Otomatik Kaşe",
+            "Tarih Kaşesi",
+            "İmza Kaşesi",
+            "Cep Kaşesi"
+          ]
+        ],
+        [
+          "Kurumsal Kartlar",
+          [
+            "PVC Personel Kartı",
+            "Üyelik Kartı",
+            "Ziyaretçi Kartı",
+            "Sadakat Kartı"
+          ]
+        ],
+        [
+          "Tanıtım & Kimlik",
+          [
+            "Yaka Kartı",
+            "Boyun İpi",
+            "Kart Askılığı",
+            "Masa İsimliği"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Perakende & Mağaza",
+      "key": "Mağaza & Teşhir",
+      "title": "MAĞAZA & TEŞHİR",
+      "cols": [
+        [
+          "Raf & Ürün Sunumu",
+          [
+            "Raf Önü Fiyatlık",
+            "Raf Etiketi",
+            "Wobbler",
+            "Dönkart"
+          ]
+        ],
+        [
+          "Vitrin & Satış Alanı",
+          [
+            "Ürün Teşhir Standı",
+            "Masaüstü Display",
+            "Ayaklı Display",
+            "Vitrin Sticker"
+          ]
+        ],
+        [
+          "Mağaza İçi Yönlendirme",
+          [
+            "Askılı Pano",
+            "Kasa Önü Pano",
+            "Mağaza İçi Yönlendirme",
+            "Fiyat Etiketi"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Otel & Konaklama",
+      "key": "Otel & Konaklama",
+      "title": "OTEL & KONAKLAMA",
+      "cols": [
+        [
+          "Oda & Kapı Ürünleri",
+          [
+            "Oda Numarası",
+            "Kapı Askılığı",
+            "Oda Kartı Kılıfı",
+            "Kapı Yönlendirmesi"
+          ]
+        ],
+        [
+          "Misafir Deneyimi",
+          [
+            "Buklet Ambalajı",
+            "Hoş Geldiniz Kartı",
+            "Bilgilendirme Kartı",
+            "Otel Bloknotu"
+          ]
+        ],
+        [
+          "Restoran & Ortak Alan",
+          [
+            "Otel Menü Baskısı",
+            "Kahvaltı Kartı",
+            "Yönlendirme Tabelası",
+            "Baskılı Terlik Ambalajı"
+          ]
+        ]
+      ]
+    }
+  ]
+}
