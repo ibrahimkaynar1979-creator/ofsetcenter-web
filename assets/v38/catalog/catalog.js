@@ -91,7 +91,32 @@ function showConfiguration(config) {
   sample.append(element('strong', 'Ofsetcenter'), element('span', 'Baskı ve tasarım'));
   preview.append(sample);
   const figure = element('figure', '', 'product-figure');
-  figure.append(preview, element('figcaption', 'Temsili kartvizit görünümü'));
+  const photo = element('img', '', 'product-photo');
+  photo.src = 'assets/v38/catalog/standart-kartvizit.webp';
+  photo.alt = 'Ofsetcenter tasarımlı beyaz kartvizit destesi ve lacivert kart';
+  photo.width = 800;
+  photo.height = 800;
+  const caption = element('figcaption', 'Temsili ürün görseli');
+  const views = element('div', '', 'gallery-views');
+  const photoButton = element('button', 'Ürün görseli');
+  const previewButton = element('button', 'Seçim önizlemesi');
+  photoButton.type = previewButton.type = 'button';
+  function showView(isPhoto) {
+    photo.hidden = !isPhoto;
+    preview.hidden = isPhoto;
+    photoButton.setAttribute('aria-pressed', String(isPhoto));
+    previewButton.setAttribute('aria-pressed', String(!isPhoto));
+    caption.textContent = isPhoto ? 'Temsili ürün görseli' : 'Ölçü, tasarım yönü ve baskı yüzü önizlemesi';
+  }
+  photoButton.addEventListener('click', () => showView(true));
+  previewButton.addEventListener('click', () => showView(false));
+  photo.addEventListener('error', () => {
+    showView(false);
+    photoButton.hidden = true;
+  });
+  views.append(photoButton, previewButton);
+  figure.append(photo, preview, views, caption);
+  showView(true);
 
   const summary = element('section', '', 'card price-summary');
   const price = element('p', '', 'configuration-price');
@@ -101,14 +126,17 @@ function showConfiguration(config) {
   share.type = 'button';
   const feedback = element('p');
   feedback.setAttribute('role', 'status');
-  summary.append(element('h2', 'Fiyat özeti'), price, selections,
+  const priceDetails = element('details', '', 'price-details');
+  priceDetails.append(element('summary', 'Fiyat ve seçim ayrıntıları'), selections);
+  summary.append(element('h2', 'Fiyat özeti'), price, priceDetails,
     element('p', 'Test fiyatı. Satış tutarı üretici tarifesi onaylandığında belirlenecek.'), share, feedback);
 
   const form = element('form', '', 'card configuration');
-  form.append(element('h2', 'Kartvizitinizi yapılandırın'));
+  form.append(element('h2', 'Baskı seçenekleri'));
   const quantityPrices = [];
   const fields = config.options.map(option => {
     const field = element('fieldset');
+    field.dataset.option = option.id;
     field.append(element('legend', option.label));
     const choices = element('div', '', 'option-grid');
     const inputs = option.values.map((value, index) => {
@@ -237,7 +265,9 @@ function showConfiguration(config) {
   });
   update();
   content.className = 'product-detail';
-  content.replaceChildren(figure, form, summary, delivery);
+  const order = element('aside', '', 'product-order');
+  order.append(summary, delivery);
+  content.replaceChildren(figure, form, order);
 }
 
 async function start() {

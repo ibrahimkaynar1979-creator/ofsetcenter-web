@@ -27,3 +27,5 @@
 - Kartvizit pilotuna baskı türüne bağlı seçenekler, selefon, dosya kontrolü, adet fiyatları, tasarım teslim seçimi ve paylaşılabilir seçim bağlantısı eklendi. Tutarlar ve üretim kısıtları önizleme verisidir.
 
 - Standart Kartvizit, kısa adresli statik HTML ürün sayfasına taşındı. Özgün baskı/ölçü/kaplama/fiyat içeriği, sipariş adımları, baskı dosyası rehberi, SSS ve ilgili katalog bağlantıları eklendi. Eski bağlantılar üretim seçimini koruyarak yönlenir.
+
+- Ürün sayfası Ofsetcenter görsel kimliğiyle üç sütunlu vitrine dönüştürüldü. Ürün görseli, canlı seçim önizlemesi, sıkı baskı formu ve tasarım teslim paneli eklendi.

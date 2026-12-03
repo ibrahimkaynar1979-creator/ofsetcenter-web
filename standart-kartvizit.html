@@ -10,11 +10,15 @@
 <link rel="stylesheet" href="assets/v38/catalog/catalog.css">
 <script defer src="assets/v38/catalog/catalog.js"></script>
 </head>
-<body>
+<body class="product-store">
 <header>
   <div class="wrap">
     <a class="brand" href="ofsetcenter-v38.html">Ofset<span>center</span></a>
-    <a href="ofsetcenter-katalog.html">Ürün kataloğu</a>
+    <nav class="store-nav" aria-label="Mağaza">
+      <a href="ofsetcenter-katalog.html">Tüm ürünler</a>
+      <a href="ofsetcenter-katalog.html?kategori=Matbaa">Matbaa</a>
+      <a href="#dosya">Baskı dosyası rehberi</a>
+    </nav>
   </div>
 </header>
 <main data-product="standard-card" class="wrap" aria-busy="true">
@@ -25,9 +29,11 @@
       <ul class="menu" id="categories"></ul>
     </details>
     <div>
-      <h1>Standart Kartvizit Baskı</h1>
-      <p>Ölçü, kâğıt, kaplama ve adedi seçerek örnek fiyatı karşılaştırın.</p>
-      <p><a href="#ozellikler">Teknik özellikleri incele</a></p>
+      <div class="product-intro">
+        <div><h1>Standart Kartvizit Baskı</h1>
+        <p>Dijital ve ofset baskı · Tek veya çift yüz · Selefon seçenekleri</p></div>
+        <a href="#ozellikler">Teknik özellikler</a>
+      </div>
       <div id="filter" hidden>
         <label for="search">Bu kategoride ara</label>
         <input id="search" type="search">
