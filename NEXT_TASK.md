@@ -13,3 +13,5 @@
 - Referans düzenin masaüstü ve mobil görünümünü, özellikle açılır seçenekleri ve adet-fiyat satırlarını doğrula.
 
 - Ürün başlığındaki katalog aramasını, miktar seçimini ve fiyat paylaşımını tarayıcıda kontrol et.
+
+- Kartvizit vitrininin V38 kurumsal tipografi ve renklerini önizlemede kontrol et.

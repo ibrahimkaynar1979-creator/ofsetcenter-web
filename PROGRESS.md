@@ -35,3 +35,5 @@
 - Kullanıcının tasarımı kullanma izni beyanıyla referans yerleşimi uygulandı. Ürün görseli solda, açılır seçimli fiyat formu ortada, tasarım teslim kartları sağda.
 
 - Ürün sayfasına V38 ana sayfa logosu, katalog araması ve kategori navigasyonu eklendi. Miktar seçimi ve fiyat karşılaştırması ayrıldı, paylaşım fiyat formunun başlığına taşındı.
+
+- Kartvizit vitrini V38 ana sayfanın Inter yazı tipi ve lacivert, camgöbeği, magenta kurumsal renklerine uyarlandı.

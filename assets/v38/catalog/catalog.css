@@ -163,33 +163,33 @@ summary+ul{margin-top:.75rem}
   .product-store .configuration [data-option] .field-note{margin-inline-start:0}
 }
 
-.reference-layout{background:white;color:#252c36}
+.reference-layout{--oc-navy:#11243b;--oc-cyan:#0ca9df;--oc-magenta:#ec1688;--oc-magenta-text:#ad0b62;--oc-line:#e6edf3;--oc-muted:#536879;--oc-soft:#f6f9fb;background:var(--oc-soft);color:var(--oc-navy);font-family:Inter,Arial,sans-serif}
 .reference-layout header{background:white;color:#202a35;border-bottom:1px solid #d9dce0}
 .reference-layout header .store-top{min-height:2.35rem;display:flex;gap:1.25rem;align-items:center;font-size:.86rem;border-bottom:1px solid #e9eaed}
 .reference-layout header .store-top a,.reference-layout header .store-nav a{color:#242d37}
 .reference-layout .store-masthead{min-height:5rem}
 .reference-layout header .brand{color:#253040;font-size:clamp(1.4rem,3vw,2rem)}
-.reference-layout header .brand span{color:#d73e08}
+.reference-layout header .brand span{color:var(--oc-cyan)}
 .reference-layout .product-detail{grid-template-columns:minmax(0,1.04fr) minmax(0,1.31fr) minmax(15rem,.76fr);grid-template-areas:"visual calculator delivery";gap:clamp(.85rem,1.7vw,1.8rem)}
 .reference-layout .product-calculator{grid-area:calculator;min-width:0}
 .reference-layout .product-intro{background:#f0f4f7;border:1px solid #e0e6eb;padding:.7rem .9rem;align-items:center;margin-bottom:.5rem;border-radius:.4rem}
 .reference-layout .product-intro h1{font-size:clamp(1.1rem,2vw,1.42rem);margin:0}
 .reference-layout .product-intro>a{font-size:.85rem;white-space:normal}
-.reference-layout .product-figure{padding:.25rem;border-radius:.4rem;border-color:#db591f}
+.reference-layout .product-figure{padding:.25rem;border-radius:.4rem;border-color:var(--oc-line)}
 .reference-layout .product-photo,.reference-layout .card-preview{border-radius:.25rem}
 .reference-layout .product-figure figcaption{padding-left:.45rem}
 .reference-layout .configuration,.reference-layout .price-summary{border-radius:.4rem}
-.reference-layout .configuration h2{background:#d73e08;text-transform:uppercase;font-size:.95rem}
+.reference-layout .configuration h2{background:var(--oc-navy);text-transform:uppercase;font-size:.95rem}
 .reference-layout .print-select{display:block;margin-left:32%;width:68%;min-width:0;min-height:2.5rem;padding:.4rem .55rem;border:1px solid #c9ccd2;border-radius:.35rem;background:white;color:#242d37;font:inherit;font-size:.92rem}
 .reference-layout .configuration fieldset{border-bottom:0}
-.reference-layout .price-summary{margin-top:.55rem;border-top-color:#d73e08}
-.reference-layout .price-summary .configuration-price{color:#b83205}
+.reference-layout .price-summary{margin-top:.55rem;border-top-color:var(--oc-navy)}
+.reference-layout .price-summary .configuration-price{color:var(--oc-navy)}
 .reference-layout .design-delivery{padding:.15rem 0;border:0;border-radius:0}
-.reference-layout .design-delivery h2{color:#b83205;margin-bottom:.95rem}
+.reference-layout .design-delivery h2{color:var(--oc-navy);margin-bottom:.95rem}
 .reference-layout .design-delivery .option-choice{min-height:4.65rem;border-color:#d7d8dd;border-radius:.45rem;padding:.85rem}
-.reference-layout .design-delivery .option-choice:has(:checked){background:#c63806;border-color:#c63806;color:white}
+.reference-layout .design-delivery .option-choice:has(:checked){background:var(--oc-navy);border-color:var(--oc-navy);color:white}
 .reference-layout .design-delivery .option-choice:has(:checked) .delivery-copy span{color:white}
-.reference-layout .design-delivery .option-choice input{accent-color:#9e2c05}
+.reference-layout .design-delivery .option-choice input{accent-color:var(--oc-cyan)}
 @media(max-width:65rem){.reference-layout .product-detail{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"visual calculator" "delivery calculator"}}
 @media(max-width:44rem){.reference-layout .product-detail{grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "calculator" "delivery"}.reference-layout .print-select{margin-left:0;width:100%}}
 
@@ -201,21 +201,35 @@ summary+ul{margin-top:.75rem}
 .reference-layout .store-logo img{display:block;width:min(100%,17rem);height:auto}
 .reference-layout .store-search{display:flex;background:#f3f8fb;border:1px solid #d8e2ec;border-radius:.6rem;padding:.2rem;min-width:0}
 .reference-layout .store-search input{background:transparent;border:0;margin:0;width:100%;min-width:0}
-.reference-layout .store-search button,.reference-layout .store-action{background:#087f9d;color:white;border:0;border-radius:.4rem;padding:.55rem .9rem;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
-.reference-layout .store-action{color:#a01a5e;background:white;border:1px solid #b02267}
+.reference-layout .store-search button,.reference-layout .store-action{background:var(--oc-cyan);color:white;border:0;border-radius:.4rem;padding:.55rem .9rem;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.reference-layout .store-action{color:var(--oc-magenta-text);background:white;border:1px solid var(--oc-magenta)}
 .reference-layout .store-categories{display:flex;justify-content:space-between;gap:1rem;min-height:3.15rem;align-items:center;overflow:auto;font-size:.88rem;white-space:nowrap}
 .reference-layout .store-categories a:hover{text-decoration:underline}
 .reference-layout .product-intro{min-height:3.25rem}
-.reference-layout .calculator-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;background:#e44308;color:white;margin:-1rem -1rem .75rem;padding:.55rem 1rem}
+.reference-layout .calculator-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;background:var(--oc-navy);color:white;margin:-1rem -1rem .75rem;padding:.55rem 1rem}
 .reference-layout .configuration .calculator-bar h2{margin:0;padding:0;background:none}
 .reference-layout .calculator-bar .share-config{margin:0;width:auto;background:transparent;padding:.35rem;color:white}
 .reference-layout .configuration [data-option]{margin-bottom:.35rem}
 .reference-layout .configuration .quantity-comparison{margin-top:.75rem}
 .reference-layout .quantity-comparison .option-grid{display:grid}
 .reference-layout .quantity-comparison strong{margin-inline-start:auto}
-.reference-layout .design-delivery .option-choice:has(:checked){background:#df4108}
+
 @media(max-width:44rem){
  .reference-layout .store-masthead{grid-template-columns:minmax(0,1fr) auto;padding:.55rem 0;gap:.55rem}
  .reference-layout .store-search{grid-column:1/-1;grid-row:2}
  .reference-layout .store-utility nav{gap:.55rem .8rem;flex-wrap:wrap}
 }
+
+.reference-layout .store-utility{background:#f8fafc;border-bottom:1px solid var(--oc-line)}
+.reference-layout .store-utility a{color:var(--oc-muted);font-weight:600}
+.reference-layout .store-categories a{color:var(--oc-navy);font-weight:700}
+.reference-layout .product-intro{background:#f1f6f9;border-color:var(--oc-line)}
+.reference-layout .product-intro h1{font-size:clamp(1.25rem,2vw,1.65rem);font-weight:800;letter-spacing:-.035em;color:var(--oc-navy)}
+.reference-layout .product-guide h2,.reference-layout .design-delivery h2{font-weight:800;letter-spacing:-.025em}
+.reference-layout .calculator-bar{box-shadow:inset 0 -2px var(--oc-cyan)}
+.reference-layout .calculator-bar h2{font-weight:800;letter-spacing:.025em}
+.reference-layout .design-delivery .option-choice:has(:checked){border-left:4px solid var(--oc-cyan)}
+.reference-layout .price-summary{border-top-color:var(--oc-cyan)}
+.reference-layout .store-search button{color:var(--oc-navy);font-weight:800}
+.reference-layout .store-action{font-weight:800}
+.reference-layout .gallery-views button:focus-visible,.reference-layout .print-select:focus-visible,.reference-layout .share-config:focus-visible{outline:3px solid #6bd5f4;outline-offset:3px}
