@@ -11,3 +11,5 @@
 - Kartvizit vitrininde fiyat özeti, yeni teslim kartları ve görsel önizlemeyi masaüstü ve mobilde kontrol et.
 
 - Referans düzenin masaüstü ve mobil görünümünü, özellikle açılır seçenekleri ve adet-fiyat satırlarını doğrula.
+
+- Ürün başlığındaki katalog aramasını, miktar seçimini ve fiyat paylaşımını tarayıcıda kontrol et.

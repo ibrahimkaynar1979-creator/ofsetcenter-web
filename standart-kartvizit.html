@@ -12,23 +12,32 @@
 </head>
 <body class="product-store reference-layout">
 <header>
-  <nav class="store-top wrap" aria-label="Hızlı bağlantılar"><a href="#dosya">Baskı dosyası</a><a href="#siparis">Nasıl sipariş verilir?</a><a href="#sss">Sık sorulan sorular</a></nav>
+  <div class="store-utility"><nav class="wrap" aria-label="Yardım">
+    <a href="#dosya">Baskı dosyası</a><a href="#siparis">Sipariş adımları</a><a href="#sss">Yardım Merkezi</a>
+  </nav></div>
   <div class="wrap store-masthead">
-    <a class="brand" href="ofsetcenter-v38.html">Ofset<span>center</span></a>
-    <nav class="store-nav" aria-label="Mağaza">
-      <a href="ofsetcenter-katalog.html">Tüm ürünler</a>
-      <a href="ofsetcenter-katalog.html?kategori=Matbaa">Matbaa</a>
-      <a href="#alternatifler">Kartvizit çeşitleri</a>
-    </nav>
+    <a class="store-logo" href="ofsetcenter-v38.html"><img src="assets/v38/catalog/ofsetcenter-logo.png" alt="Ofsetcenter ana sayfa"></a>
+    <form class="store-search" action="ofsetcenter-katalog.html">
+      <label class="visually-hidden" for="store-search">Ürün veya hizmet ara</label>
+      <input id="store-search" name="q" type="search" placeholder="Ne bastırmak istiyorsunuz?" required>
+      <button>Ara</button>
+    </form>
+    <a class="store-action" href="#content">Fiyat Hesapla</a>
   </div>
+  <nav class="wrap store-categories" aria-label="Ürün kategorileri">
+    <a href="ofsetcenter-katalog.html">Tüm Ürünler</a>
+    <a href="ofsetcenter-katalog.html?kategori=Matbaa">Matbaa</a>
+    <a href="ofsetcenter-katalog.html?kategori=Tabela%20%26%20Reklam">Tabela &amp; Reklam</a>
+    <a href="ofsetcenter-katalog.html?kategori=Ambalaj">Ambalaj</a>
+    <a href="ofsetcenter-katalog.html?kategori=Etiket%20%2F%20Sticker">Etiket / Sticker</a>
+    <a href="ofsetcenter-katalog.html?kategori=Promosyon">Promosyon</a>
+    <a href="ofsetcenter-katalog.html?kategori=Tekstil%20Bask%C4%B1">Tekstil Baskı</a>
+    <a href="ofsetcenter-katalog.html?kategori=Restoran%20%26%20Kafe">Restoran &amp; Kafe</a>
+  </nav>
 </header>
 <main data-product="standard-card" class="wrap" aria-busy="true">
   <nav id="breadcrumb" class="breadcrumb" aria-label="Sayfa yolu" hidden></nav>
   <div class="layout">
-    <details id="category-menu" class="panel" hidden>
-      <summary>Kategoriler</summary>
-      <ul class="menu" id="categories"></ul>
-    </details>
     <div>
       <div class="product-intro" id="product-intro">
         <div><h1>Standart Kartvizit Baskı</h1>

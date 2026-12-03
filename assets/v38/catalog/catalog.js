@@ -52,6 +52,27 @@ function showCategories(categories) {
   content.replaceChildren(...cards);
 }
 
+function showSearchResults(categories, query) {
+  const normalize = value => value.normalize('NFC').toLocaleLowerCase('tr-TR');
+  const term = normalize(query);
+  setTitle('Ürün arama sonuçları');
+  const results = [];
+  for (const category of categories) {
+    for (const [group, products] of category.cols) {
+      for (const product of products) {
+        if (!normalize(category.name + ' ' + group + ' ' + product).includes(term)) continue;
+        const card = link('', catalogUrl(category, group, product));
+        card.className = 'card';
+        card.append(element('h2', product), element('p', category.name));
+        results.push(card);
+      }
+    }
+  }
+  status.hidden = false;
+  status.textContent = results.length ? query + ' · ' + results.length + ' sonuç' : query + ' için sonuç bulunamadı.';
+  content.replaceChildren(...results);
+}
+
 function showProducts(category) {
   filter.hidden = false;
   const normalize = value => value.toLocaleLowerCase('tr-TR').normalize('NFC');
@@ -83,7 +104,8 @@ function showProducts(category) {
 
 function showConfiguration(config) {
   main.classList.add('product-page');
-  document.querySelector('#category-menu').open = false;
+  const menu = document.querySelector('#category-menu');
+  if (menu) menu.open = false;
   breadcrumb.append(' / ' + productName);
 
   const preview = element('div', '', 'card-preview');
@@ -122,7 +144,7 @@ function showConfiguration(config) {
   const price = element('p', '', 'configuration-price');
   price.setAttribute('role', 'status');
   const selections = element('dl', '', 'selection-summary');
-  const share = element('button', 'Seçim bağlantısını kopyala', 'share-config');
+  const share = element('button', 'Fiyatı paylaş', 'share-config');
   share.type = 'button';
   const feedback = element('p');
   feedback.setAttribute('role', 'status');
@@ -134,6 +156,7 @@ function showConfiguration(config) {
   const form = element('form', '', 'card configuration');
   form.append(element('h2', 'Fiyat hesapla'));
   const quantityPrices = [];
+  let quantityRows;
   const selects = [];
   const fields = config.options.map(option => {
     const field = element('fieldset');
@@ -158,9 +181,8 @@ function showConfiguration(config) {
       choices.append(label);
       return input;
     });
-    if (option.id === 'quantity') {
-      field.append(choices);
-    } else {
+    if (option.id === 'quantity') quantityRows = choices;
+    {
       const select = element('select', '', 'print-select');
       select.setAttribute('aria-labelledby', legend.id);
       for (const [index, value] of option.values.entries()) {
@@ -178,6 +200,14 @@ function showConfiguration(config) {
     form.append(field);
     return inputs;
   });
+  const comparison = element('fieldset', '', 'quantity-comparison');
+  comparison.append(element('legend', 'Adet ve örnek fiyat karşılaştırması'), quantityRows);
+  comparison.addEventListener('change', () => {
+    const quantityField = config.options.findIndex(option => option.id === 'quantity');
+    const selected = fields[quantityField].find(input => input.checked);
+    fields[quantityField].forEach(input => { input.checked = input === selected; });
+  });
+  form.append(comparison);
   const delivery = element('section', '', 'card design-delivery');
   delivery.append(element('h2', 'Tasarımınızı nasıl hazırlayacaksınız?'));
   const methods = element('fieldset');
@@ -295,6 +325,10 @@ function showConfiguration(config) {
   update();
   content.className = 'product-detail';
   const optionsPanel = element('div', '', 'product-calculator');
+  const formHeading = form.querySelector('h2');
+  const formBar = element('div', '', 'calculator-bar');
+  formHeading.before(formBar);
+  formBar.append(formHeading, share);
   optionsPanel.append(document.querySelector('#product-intro'), form, summary);
   content.replaceChildren(figure, optionsPanel, delivery);
 }
@@ -310,13 +344,20 @@ async function start() {
     const itemLink = link(item.name, catalogUrl(item));
     if (item === category) itemLink.setAttribute('aria-current', productName ? 'true' : 'page');
     row.append(itemLink);
-    categoriesNav.append(row);
+    categoriesNav?.append(row);
   }
   const categoryMenu = document.querySelector('#category-menu');
-  categoryMenu.hidden = false;
-  categoryMenu.open = !matchMedia('(max-width: 48rem)').matches;
+  if (categoryMenu) {
+    categoryMenu.hidden = false;
+    categoryMenu.open = !matchMedia('(max-width: 48rem)').matches;
+  }
 
   if (!categoryKey && !groupName && !productName) {
+    const query = params.get('q')?.trim();
+    if (query) {
+      showSearchResults(categories, query);
+      return;
+    }
     showCategories(categories);
     return;
   }
