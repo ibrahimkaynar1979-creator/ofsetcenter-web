@@ -20,3 +20,4 @@
 - Vercel önizlemesi hazır (a5765ee). Katalog HTML, JavaScript ve JSON dosyaları HTTP 200 döndürdü. Tarayıcı Vercel oturumu istediğinden görsel kontrol bekliyor. https://ofsetcenter-74mvf0vkd-ibos2.vercel.app/ofsetcenter-katalog.html
 
 - Kullanıcının ekran görüntüsünde 15 kategori masaüstünde görüntülendi. Standart Kartvizit için adet, ölçü, kâğıt ve baskı seçimine göre örnek toplam hesaplayan pilot ürün detayı eklendi.
+- Standart Kartvizit fiyat hesabında 24 örnek kombinasyon geçti. Vercel önizlemesinde ürün rotası, seçenek verisi ve JavaScript HTTP 200 döndürdü. https://ofsetcenter-cfz7wpot7-ibos2.vercel.app/ofsetcenter-katalog.html?kategori=Matbaa&grup=Kartvizitler&urun=Standart+Kartvizit
