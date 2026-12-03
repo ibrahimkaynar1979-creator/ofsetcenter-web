@@ -11,3 +11,5 @@
 - NEXT_TASK.md created.
 - Automated reproducibility workflow added in e812242d96995e666618b85afa75f8f77b4dd936. No push run returned yet; verification pending.
 - Production unchanged.
+
+- GitHub integrity workflow succeeded for 215afc06a7233f78adaa5b489b73a582384baf44. Vercel preview READY; HTML and CSS blocks 01 and 38 returned HTTP 200. Preview: https://ofsetcenter-598mk2smc-ibos2.vercel.app/ofsetcenter-v38.html. Browser visual and interaction checks remain pending. Main unchanged.
