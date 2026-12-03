@@ -37,3 +37,5 @@
 - Ürün sayfasına V38 ana sayfa logosu, katalog araması ve kategori navigasyonu eklendi. Miktar seçimi ve fiyat karşılaştırması ayrıldı, paylaşım fiyat formunun başlığına taşındı.
 
 - Kartvizit vitrini V38 ana sayfanın Inter yazı tipi ve lacivert, camgöbeği, magenta kurumsal renklerine uyarlandı.
+
+- V38 üst bölümünün sırası ürün sayfasına uygulandı. Ürün alanının sütun oranları ve tasarım kartlarının yerleşimi gönderilen referansa uyarlandı. Önizlemede çalışmayan ticari özellikler bilgi mesajıyla işaretlendi.

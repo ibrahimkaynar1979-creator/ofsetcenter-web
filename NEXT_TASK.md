@@ -15,3 +15,5 @@
 - Ürün başlığındaki katalog aramasını, miktar seçimini ve fiyat paylaşımını tarayıcıda kontrol et.
 
 - Kartvizit vitrininin V38 kurumsal tipografi ve renklerini önizlemede kontrol et.
+
+- Ürün ekranının üst bölümünü ve üç sütunlu alanını iki onay görseliyle masaüstünde karşılaştır.

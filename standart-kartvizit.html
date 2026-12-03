@@ -15,8 +15,9 @@
 </head>
 <body class="product-store reference-layout">
 <header>
-  <div class="store-utility"><nav class="wrap" aria-label="Yardım">
-    <a href="#dosya">Baskı dosyası</a><a href="#siparis">Sipariş adımları</a><a href="#sss">Yardım Merkezi</a>
+  <div class="store-utility"><nav class="wrap" aria-label="Hızlı bağlantılar">
+    <div><a href="#siparis">♧ Kurumsal Satış</a><a href="#content">◇ Özel Fiyat Teklifi</a><a href="#tasarim-yontemi">✦ Tasarım Hizmeti</a></div>
+    <div><a href="#siparis">✉ İletişim</a><a href="#sss">◉ Yardım Merkezi</a></div>
   </nav></div>
   <div class="wrap store-masthead">
     <a class="store-logo" href="ofsetcenter-v38.html"><img src="assets/v38/catalog/ofsetcenter-logo.png" alt="Ofsetcenter ana sayfa"></a>
@@ -25,10 +26,14 @@
       <input id="store-search" name="q" type="search" placeholder="Ne bastırmak istiyorsunuz?" required>
       <button>Ara</button>
     </form>
-    <a class="store-action" href="#content">Fiyat Hesapla</a>
+    <div class="store-actions">
+      <button type="button" data-preview-message="Giriş ve kayıt işlemleri önizlemede kapalı.">Giriş / Kayıt</button>
+      <button type="button" data-preview-message="Sepet önizlemede sipariş kabul etmiyor.">Sepetim</button>
+      <a class="store-action" href="#content">Özel Teklif Al</a>
+    </div>
   </div>
   <nav class="wrap store-categories" aria-label="Ürün kategorileri">
-    <a href="ofsetcenter-katalog.html">Tüm Ürünler</a>
+    <a href="ofsetcenter-katalog.html">☰ Tüm Ürünler</a>
     <a href="ofsetcenter-katalog.html?kategori=Matbaa">Matbaa</a>
     <a href="ofsetcenter-katalog.html?kategori=Tabela%20%26%20Reklam">Tabela &amp; Reklam</a>
     <a href="ofsetcenter-katalog.html?kategori=Ambalaj">Ambalaj</a>
@@ -36,8 +41,14 @@
     <a href="ofsetcenter-katalog.html?kategori=Promosyon">Promosyon</a>
     <a href="ofsetcenter-katalog.html?kategori=Tekstil%20Bask%C4%B1">Tekstil Baskı</a>
     <a href="ofsetcenter-katalog.html?kategori=Restoran%20%26%20Kafe">Restoran &amp; Kafe</a>
+    <button type="button" data-preview-message="Yeni ürünler listesi önizlemede hazırlık aşamasında.">Yeni Ürünler</button>
+    <button type="button" class="store-campaign" data-preview-message="Önizlemede etkin kampanya bulunmuyor.">Kampanyalar ✦</button>
   </nav>
 </header>
+<dialog class="store-dialog" id="store-dialog" aria-labelledby="store-dialog-message">
+  <p id="store-dialog-message"></p>
+  <form method="dialog"><button>Kapat</button></form>
+</dialog>
 <main data-product="standard-card" class="wrap" aria-busy="true">
   <nav id="breadcrumb" class="breadcrumb" aria-label="Sayfa yolu" hidden></nav>
   <div class="layout">

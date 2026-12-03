@@ -209,7 +209,8 @@ function showConfiguration(config) {
   });
   form.append(comparison);
   const delivery = element('section', '', 'card design-delivery');
-  delivery.append(element('h2', 'Tasarımınızı nasıl hazırlayacaksınız?'));
+  delivery.id = 'tasarim-yontemi';
+  delivery.append(element('h2', 'Nasıl sipariş vermek istersiniz?'));
   const methods = element('fieldset');
   methods.append(element('legend', 'Tasarım teslim yöntemi', 'visually-hidden'));
   const deliveryChoices = element('div', '', 'option-grid');
@@ -226,10 +227,28 @@ function showConfiguration(config) {
     const label = element('label', '', 'option-choice');
     const copy = element('span', '', 'delivery-copy');
     copy.append(element('strong', name), element('span', description));
-    label.append(input, copy);
+    const icon = element('span', ['⇧', '◷', '+'][index], 'delivery-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    label.dataset.delivery = String(index);
+    label.append(input, icon, copy);
     deliveryChoices.append(label);
     return input;
   });
+  for (const [label, description, icon, order] of [
+    ['Tasarım seç', 'Hazır şablonlardan bir tasarımla başlayın.', '▧', '0'],
+    ['Online tasarla', 'Kartvizitinizi tasarım stüdyosunda düzenleyin.', '▣', '3']
+  ]) {
+    const button = element('button', '', 'delivery-preview');
+    button.type = 'button';
+    button.style.order = order;
+    button.dataset.previewMessage = label + ' özelliği önizlemede hazırlık aşamasında.';
+    const symbol = element('span', icon, 'delivery-icon');
+    symbol.setAttribute('aria-hidden', 'true');
+    const copy = element('span', '', 'delivery-copy');
+    copy.append(element('strong', label), element('span', description));
+    button.append(symbol, copy);
+    deliveryChoices.append(button);
+  }
   methods.append(deliveryChoices);
   const fileField = element('div');
   const file = element('input');
@@ -410,6 +429,14 @@ async function start() {
   card.append(element('h2', 'Ürün grubu'), element('p', group[0]));
   content.replaceChildren(card);
 }
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-preview-message]');
+  const dialog = document.querySelector('#store-dialog');
+  if (!button || !dialog) return;
+  document.querySelector('#store-dialog-message').textContent = button.dataset.previewMessage;
+  dialog.showModal();
+});
 
 start().catch(() => {
   if (!standardCardPage) setTitle('Katalog yüklenemedi');

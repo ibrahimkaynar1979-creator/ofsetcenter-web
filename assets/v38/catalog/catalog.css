@@ -233,3 +233,49 @@ summary+ul{margin-top:.75rem}
 .reference-layout .store-search button{color:var(--oc-navy);font-weight:800}
 .reference-layout .store-action{font-weight:800}
 .reference-layout .gallery-views button:focus-visible,.reference-layout .print-select:focus-visible,.reference-layout .share-config:focus-visible{outline:3px solid #6bd5f4;outline-offset:3px}
+
+/* The masthead follows the V38 home page. The detail grid follows the product reference. */
+.reference-layout header .wrap{max-width:87.625rem}
+.reference-layout .store-utility nav{justify-content:space-between;min-height:2.3rem}
+.reference-layout .store-utility nav div{display:flex;align-items:center;gap:1.4rem}
+.reference-layout .store-masthead{grid-template-columns:minmax(13rem,18.75rem) minmax(15rem,1fr) auto;gap:2.8rem;min-height:6.3rem}
+.reference-layout .store-logo img{width:min(100%,17.9rem)}
+.reference-layout .store-search{height:3.375rem;border-radius:.75rem;padding:.3rem}
+.reference-layout .store-search button{background:#0ca9df;color:#11243b;border-radius:.55rem;padding-inline:1.55rem}
+.reference-layout .store-actions{display:flex;gap:1.1rem;align-items:center;white-space:nowrap}
+.reference-layout .store-actions button,.reference-layout .store-categories button{background:none;border:0;padding:0;color:var(--oc-navy);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.reference-layout .store-categories .store-campaign{color:var(--oc-magenta-text)}
+.reference-layout .store-categories{min-height:3.6rem}
+.reference-layout .store-action{padding:.7rem .9rem;font-size:.8rem}
+.reference-layout main{padding-top:.85rem}
+.reference-layout .breadcrumb{margin-bottom:1.5rem}
+.reference-layout .product-detail{grid-template-columns:minmax(0,503fr) minmax(0,635fr) minmax(0,370fr);gap:1.875rem}
+.reference-layout .product-figure{padding:0;overflow:hidden;border-color:#8fc3d5}
+.reference-layout .product-figure .gallery-views,.reference-layout .product-figure figcaption{margin-inline:.55rem}
+.reference-layout .product-intro{padding-inline:1.4rem}
+.reference-layout .configuration [data-option]{margin-bottom:.55rem}
+.reference-layout .configuration .print-select{min-height:2.55rem}
+.reference-layout .design-delivery .option-grid{gap:1rem}
+.reference-layout .design-delivery .option-choice,.reference-layout .delivery-preview{min-height:6rem;padding:1rem;display:flex;gap:1rem;align-items:center;border:1px solid #d6dce2;border-radius:.45rem;background:white;color:var(--oc-navy)}
+.reference-layout .delivery-preview{font:inherit;text-align:left;width:100%;cursor:pointer}
+.reference-layout .delivery-preview:hover{border-color:var(--oc-cyan)}
+.reference-layout .delivery-icon{font-size:1.6rem;line-height:1;min-width:1.75rem;text-align:center}
+.reference-layout .delivery-copy strong{text-transform:uppercase;font-size:.9rem}
+.reference-layout [data-delivery="0"]{order:1}
+.reference-layout [data-delivery="2"]{order:2}
+.reference-layout [data-delivery="1"]{order:4;min-height:4rem}
+.reference-layout .design-delivery .option-choice:has(:checked){background:var(--oc-navy);color:white}
+.reference-layout .store-dialog{width:min(27rem,calc(100% - 2rem));border:1px solid var(--oc-line);border-radius:.6rem;padding:1.35rem;color:var(--oc-navy)}
+.reference-layout .store-dialog::backdrop{background:#11243b77}
+.reference-layout .store-dialog button{font:inherit;cursor:pointer}
+@media(max-width:65rem){
+ .reference-layout .store-masthead{gap:1rem;grid-template-columns:minmax(10rem,1fr) minmax(10rem,1.35fr) auto}
+ .reference-layout .store-actions{gap:.55rem}
+ .reference-layout .product-detail{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem}
+}
+@media(max-width:48rem){
+ .reference-layout .store-masthead{padding:.65rem 0;grid-template-columns:minmax(0,1fr) auto}
+ .reference-layout .store-search{grid-column:1/-1;grid-row:2}
+ .reference-layout .store-utility nav div{gap:.3rem .7rem;flex-wrap:wrap}
+ .reference-layout .product-detail{grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "calculator" "delivery"}
+}
