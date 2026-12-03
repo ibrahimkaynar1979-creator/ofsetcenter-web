@@ -17,3 +17,4 @@
 - Catalog: existing 15 categories and 246 product/service entries extracted to assets/v38/catalog/categories.json (91fddcf). Four menu aliases normalized. Next: build standalone category listing/detail UI using JSON, then preview and browser tests. Production unchanged; V38 visual approval still pending.
 
 - V38 katalog arayüzü eklendi. 15 kategori, alt grup bazlı ürün listeleri, Türkçe kategori içi arama ve 246 ürün/hizmet bağlantısı işlev testlerinden geçti. Katalog adresi `ofsetcenter-katalog.html`.
+- Vercel önizlemesi hazır (a5765ee). Katalog HTML, JavaScript ve JSON dosyaları HTTP 200 döndürdü. Tarayıcı Vercel oturumu istediğinden görsel kontrol bekliyor. https://ofsetcenter-74mvf0vkd-ibos2.vercel.app/ofsetcenter-katalog.html
