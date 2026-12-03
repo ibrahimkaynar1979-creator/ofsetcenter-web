@@ -15,3 +15,5 @@
 - GitHub integrity workflow succeeded for 215afc06a7233f78adaa5b489b73a582384baf44. Vercel preview READY; HTML and CSS blocks 01 and 38 returned HTTP 200. Preview: https://ofsetcenter-598mk2smc-ibos2.vercel.app/ofsetcenter-v38.html. Browser visual and interaction checks remain pending. Main unchanged.
 
 - Catalog: existing 15 categories and 246 product/service entries extracted to assets/v38/catalog/categories.json (91fddcf). Four menu aliases normalized. Next: build standalone category listing/detail UI using JSON, then preview and browser tests. Production unchanged; V38 visual approval still pending.
+
+- V38 katalog arayüzü eklendi. 15 kategori, alt grup bazlı ürün listeleri, Türkçe kategori içi arama ve 246 ürün/hizmet bağlantısı işlev testlerinden geçti. Katalog adresi `ofsetcenter-katalog.html`.

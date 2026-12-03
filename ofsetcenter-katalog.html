@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ürün kataloğu | Ofsetcenter</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#14243a;background:#f5f8fb;line-height:1.5}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:#005d88;text-underline-offset:.2em}
+a:focus-visible,input:focus-visible{outline:3px solid #0079a8;outline-offset:3px}
+.wrap{width:min(74rem,calc(100% - 2rem));margin-inline:auto}
+header{background:#14243a;color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:4rem}
+header a{color:inherit}
+.brand{font-size:1.375rem;font-weight:800;text-decoration:none}
+.brand span{color:#5ed6ff}
+main{padding-block:2rem 4rem}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.1;margin-bottom:.75rem;overflow-wrap:anywhere}
+h2{font-size:1.25rem}
+.breadcrumb{margin-bottom:1.5rem}
+.layout{display:grid;grid-template-columns:minmax(13rem,18rem) minmax(0,1fr);gap:2rem;align-items:start}
+.panel,.card{border:1px solid #d7e1ea;border-radius:1rem;background:#fff}
+.panel{padding:1rem}
+.menu,.products{list-style:none;margin:0;padding:0}
+.menu a,.products a{display:block;padding:.625rem .75rem;border-radius:.5rem;overflow-wrap:anywhere}
+.menu a{text-decoration:none;color:inherit}
+.menu a:hover,.menu a[aria-current],.products a:hover{background:#e9f5fb}
+.menu a[aria-current]{font-weight:700;color:#005d88}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.card{padding:1rem;min-width:0}
+a.card{color:inherit;text-decoration:none;display:block}
+a.card:hover{border-color:#0079a8;background:#f7fcff}
+.card h2{margin-bottom:.375rem}
+.card p{margin-bottom:0;color:#485970}
+label{font-weight:700;display:block;margin-bottom:.375rem}
+input{font:inherit;width:min(100%,25rem);padding:.625rem .75rem;border:1px solid #8496aa;border-radius:.5rem;margin-bottom:.75rem}
+#status{color:#485970;margin-bottom:1rem}
+#status[hidden]{display:none}
+summary{cursor:pointer;font-weight:700}
+summary+ul{margin-top:.75rem}
+@media(max-width:48rem){.layout{grid-template-columns:minmax(0,1fr);gap:1rem}main{padding-top:1.25rem}}
+</style>
+<script defer src="assets/v38/catalog/catalog.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="ofsetcenter-v38.html">Ofset<span>center</span></a>
+    <a href="ofsetcenter-katalog.html">Ürün kataloğu</a>
+  </div>
+</header>
+<main class="wrap" aria-busy="true">
+  <nav id="breadcrumb" class="breadcrumb" aria-label="Sayfa yolu" hidden></nav>
+  <div class="layout">
+    <details id="category-menu" class="panel" hidden>
+      <summary>Kategoriler</summary>
+      <ul class="menu" id="categories"></ul>
+    </details>
+    <div>
+      <h1>Ürün kataloğu</h1>
+      <div id="filter" hidden>
+        <label for="search">Bu kategoride ara</label>
+        <input id="search" type="search">
+      </div>
+      <p id="status" role="status" hidden></p>
+      <noscript>Ürün kataloğunu görüntülemek için JavaScript'i etkinleştirin.</noscript>
+      <div class="grid" id="content"></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

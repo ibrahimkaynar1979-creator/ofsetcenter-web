@@ -1,3 +1,5 @@
-# Next task — catalog
+# Sıradaki iş — V38 katalog
 
-Catalog: existing 15 categories and 246 product/service entries extracted to assets/v38/catalog/categories.json (91fddcf). Four menu aliases normalized. Next: build standalone category listing/detail UI using JSON, then preview and browser tests. Production unchanged; V38 visual approval still pending.
+- Vercel önizlemesinde `ofsetcenter-katalog.html` adresini ve katalog dosyalarını doğrula. Masaüstü ve mobilde kategori seçimini, aramayı, ürün bağlantılarını ve geri gezinmeyi kontrol et.
+- Ürün detayı aşamasında adet, ölçü, malzeme, baskı seçeneği ve fiyat verilerini tanımla.
+- V38 görsel onayı bekleniyor. `main` dalına dokunma.
