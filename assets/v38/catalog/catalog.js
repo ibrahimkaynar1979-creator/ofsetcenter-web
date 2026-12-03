@@ -7,9 +7,10 @@ const search = document.querySelector('#search');
 const status = document.querySelector('#status');
 const content = document.querySelector('#content');
 const params = new URLSearchParams(location.search);
-const categoryKey = params.get('kategori');
-const groupName = params.get('grup');
-const productName = params.get('urun');
+const standardCardPage = main.dataset.product === 'standard-card';
+const categoryKey = standardCardPage ? 'Matbaa' : params.get('kategori');
+const groupName = standardCardPage ? 'Kartvizitler' : params.get('grup');
+const productName = standardCardPage ? 'Standart Kartvizit' : params.get('urun');
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
@@ -19,6 +20,9 @@ function element(tag, value, className) {
 }
 
 function catalogUrl(category, group, product) {
+  if (category?.key === 'Matbaa' && group === 'Kartvizitler' && product === 'Standart Kartvizit') {
+    return 'standart-kartvizit.html';
+  }
   const query = new URLSearchParams();
   if (category) query.set('kategori', category.key);
   if (group) query.set('grup', group);
@@ -281,8 +285,17 @@ async function start() {
     return;
   }
 
-  setTitle(productName);
+  if (!standardCardPage) setTitle(productName);
   if (category.key === 'Matbaa' && group[0] === 'Kartvizitler' && productName === 'Standart Kartvizit') {
+    if (!standardCardPage) {
+      const destination = new URL(catalogUrl(category, group[0], productName), location.href);
+      for (const [key, value] of params) {
+        if (key.startsWith('secim-') || key === 'tasarim') destination.searchParams.set(key, value);
+      }
+      destination.hash = location.hash;
+      location.replace(destination.href);
+      return;
+    }
     try {
       const optionsResponse = await fetch('assets/v38/catalog/standard-card.json');
       if (!optionsResponse.ok) throw new Error('Seçenekler yüklenemedi.');
@@ -299,7 +312,7 @@ async function start() {
 }
 
 start().catch(() => {
-  setTitle('Katalog yüklenemedi');
+  if (!standardCardPage) setTitle('Katalog yüklenemedi');
   status.hidden = false;
   status.textContent = 'Sayfayı yenileyerek tekrar deneyin.';
 }).finally(() => main.removeAttribute('aria-busy'));

@@ -5,3 +5,5 @@
 - V38 görsel onayı bekleniyor. `main` dalına dokunma.
 
 - Gerçek sipariş için doğrulanmış fiyat, KDV, kargo ve dosya yükleme altyapısını bağla.
+
+- Standart Kartvizit sayfası `standart-kartvizit.html` adresinde. Yayın onayında ürün adresinin canonical etiketini canlı alan adıyla doğrula, noindex etiketini kaldır ve ürün adresini site haritasına ekle. Önizlemede noindex etkin.
