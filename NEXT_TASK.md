@@ -1,5 +1,5 @@
 # Next task — V38
 
-1. Check Verify V38 integrity workflow run for commit e812242d96995e666618b85afa75f8f77b4dd936; no run returned on initial check.
-2. Resolve any verification failure, then check Vercel preview on desktop/mobile.
-3. Update progress notes. Preserve main and V37; no production promotion before approval.
+GitHub integrity workflow succeeded for 215afc06a7233f78adaa5b489b73a582384baf44. Vercel preview READY; HTML and CSS blocks 01 and 38 returned HTTP 200. Preview: https://ofsetcenter-598mk2smc-ibos2.vercel.app/ofsetcenter-v38.html. Browser visual and interaction checks remain pending. Main unchanged.
+
+Next: browser desktop/mobile visual and interaction checks; then request approval before production promotion. After approval proceed to product categories.
