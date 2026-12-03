@@ -1,5 +1,4 @@
-# Sıradaki iş — V38 katalog
+# Sıradaki iş — V38 ürün detayı
 
-- [Vercel katalog önizlemesinde](https://ofsetcenter-74mvf0vkd-ibos2.vercel.app/ofsetcenter-katalog.html) oturum açarak masaüstü ve mobil görünümü, kategori seçimini, aramayı ve ürün bağlantılarını kontrol et. HTML, JavaScript ve JSON için HTTP 200 doğrulandı.
-- Ürün detayı aşamasında adet, ölçü, malzeme, baskı seçeneği ve fiyat verilerini tanımla.
+- Standart Kartvizit pilotunu masaüstü ve mobilde kontrol et. Üretici tarifesi, geçerli seçenek kombinasyonları ve vergi bilgileri onaylanınca satış fiyatını tanımla. Ardından ürün seçeneklerini diğer katalog kayıtlarına uygula.
 - V38 görsel onayı bekleniyor. `main` dalına dokunma.

@@ -43,6 +43,12 @@ input{font:inherit;width:min(100%,25rem);padding:.625rem .75rem;border:1px solid
 summary{cursor:pointer;font-weight:700}
 summary+ul{margin-top:.75rem}
 @media(max-width:48rem){.layout{grid-template-columns:minmax(0,1fr);gap:1rem}main{padding-top:1.25rem}}
+.product-detail{max-width:42rem}
+.configuration{padding:clamp(1rem,4vw,2rem)}
+.configuration-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}
+.configuration select{width:100%;font:inherit;color:inherit;background:#fff;padding:.65rem;border:1px solid #8496aa;border-radius:.5rem}
+.configuration select:focus-visible{outline:3px solid #0079a8;outline-offset:3px}
+.configuration .configuration-price{margin:1.25rem 0 .25rem;font-size:1.375rem;font-weight:750;color:#14243a}
 </style>
 <script defer src="assets/v38/catalog/catalog.js"></script>
 </head>

@@ -77,6 +77,36 @@ function showProducts(category) {
   render();
 }
 
+function showConfiguration(config) {
+  const panel = element('section', '', 'card configuration');
+  panel.append(element('h2', 'Baskı seçenekleri'));
+  const form = element('div', '', 'configuration-fields');
+  const selects = config.options.map(option => {
+    const field = element('div');
+    const label = element('label', option.label);
+    const select = element('select');
+    select.id = 'config-' + option.id;
+    label.htmlFor = select.id;
+    for (const value of option.values) select.append(element('option', value.label));
+    field.append(label, select);
+    form.append(field);
+    return select;
+  });
+  const price = element('p', '', 'configuration-price');
+  price.setAttribute('role', 'status');
+  const currency = new Intl.NumberFormat('tr-TR', {style: 'currency', currency: 'TRY'});
+  function updatePrice() {
+    const total = selects.reduce((sum, select, index) =>
+      sum + config.options[index].values[select.selectedIndex].price, 0);
+    price.textContent = 'Örnek toplam · ' + currency.format(total / 100);
+  }
+  form.addEventListener('change', updatePrice);
+  updatePrice();
+  panel.append(form, price, element('p', 'Test fiyatıdır. Satış fiyatı, üretici tarifesi ve vergi bilgileri onaylandığında belirlenecek.'));
+  content.className = 'product-detail';
+  content.replaceChildren(panel);
+}
+
 async function start() {
   const response = await fetch('assets/v38/catalog/categories.json');
   if (!response.ok) throw new Error('Katalog verisi alınamadı.');
@@ -123,6 +153,17 @@ async function start() {
   }
 
   setTitle(productName);
+  if (category.key === 'Matbaa' && group[0] === 'Kartvizitler' && productName === 'Standart Kartvizit') {
+    try {
+      const optionsResponse = await fetch('assets/v38/catalog/standard-card.json');
+      if (!optionsResponse.ok) throw new Error('Seçenekler yüklenemedi.');
+      showConfiguration(await optionsResponse.json());
+    } catch {
+      status.hidden = false;
+      status.textContent = 'Baskı seçenekleri yüklenemedi. Sayfayı yenileyerek tekrar deneyin.';
+    }
+    return;
+  }
   const card = element('section', '', 'card');
   card.append(element('h2', 'Ürün grubu'), element('p', group[0]));
   content.replaceChildren(card);

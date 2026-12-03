@@ -1,0 +1,64 @@
+{
+  "options": [
+    {
+      "id": "quantity",
+      "label": "Adet",
+      "values": [
+        {
+          "label": "250",
+          "price": 32000
+        },
+        {
+          "label": "500",
+          "price": 45000
+        },
+        {
+          "label": "1.000",
+          "price": 69000
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "label": "Ölçü",
+      "values": [
+        {
+          "label": "85 × 55 mm",
+          "price": 0
+        },
+        {
+          "label": "90 × 50 mm",
+          "price": 2500
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "label": "Kâğıt",
+      "values": [
+        {
+          "label": "350 g/m² mat kuşe",
+          "price": 0
+        },
+        {
+          "label": "400 g/m² mat kuşe",
+          "price": 5500
+        }
+      ]
+    },
+    {
+      "id": "print",
+      "label": "Baskı",
+      "values": [
+        {
+          "label": "Tek yön renkli",
+          "price": 0
+        },
+        {
+          "label": "Çift yön renkli",
+          "price": 7500
+        }
+      ]
+    }
+  ]
+}
