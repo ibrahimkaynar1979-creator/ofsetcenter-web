@@ -23,3 +23,5 @@
 - Standart Kartvizit fiyat hesabında 24 örnek kombinasyon geçti. Vercel önizlemesinde ürün rotası, seçenek verisi ve JavaScript HTTP 200 döndürdü. https://ofsetcenter-cfz7wpot7-ibos2.vercel.app/ofsetcenter-katalog.html?kategori=Matbaa&grup=Kartvizitler&urun=Standart+Kartvizit
 
 - Standart Kartvizit ekranı görsel önizleme, radyo seçenekleri, tasarım yönü ve canlı fiyat özetiyle güncellendi. Kategori bağlantıları ürün ekranında açılır panelde toplandı.
+
+- Kartvizit pilotuna baskı türüne bağlı seçenekler, selefon, dosya kontrolü, adet fiyatları, tasarım teslim seçimi ve paylaşılabilir seçim bağlantısı eklendi. Tutarlar ve üretim kısıtları önizleme verisidir.

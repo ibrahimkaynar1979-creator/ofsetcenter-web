@@ -1,6 +1,20 @@
 {
   "options": [
     {
+      "id": "method",
+      "label": "Baskı türü",
+      "values": [
+        {
+          "label": "Dijital",
+          "price": 0
+        },
+        {
+          "label": "Ofset",
+          "price": 8000
+        }
+      ]
+    },
+    {
       "id": "orientation",
       "label": "Tasarım yönü",
       "values": [
@@ -20,7 +34,8 @@
       "values": [
         {
           "label": "250",
-          "price": 32000
+          "price": 32000,
+          "digitalOnly": true
         },
         {
           "label": "500",
@@ -42,7 +57,8 @@
         },
         {
           "label": "90 × 50 mm",
-          "price": 2500
+          "price": 2500,
+          "digitalOnly": true
         }
       ]
     },
@@ -73,6 +89,39 @@
           "price": 7500
         }
       ]
+    },
+    {
+      "id": "finish",
+      "label": "Selefon",
+      "values": [
+        {
+          "label": "Kaplamasız",
+          "price": 0
+        },
+        {
+          "label": "Mat",
+          "price": 4500
+        },
+        {
+          "label": "Parlak",
+          "price": 4500
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Profesyonel dosya kontrolü",
+      "values": [
+        {
+          "label": "İstemiyorum",
+          "price": 0
+        },
+        {
+          "label": "Dosyamı kontrol edin",
+          "price": 6500
+        }
+      ]
     }
-  ]
+  ],
+  "designServicePrice": 12500
 }

@@ -48,7 +48,7 @@ summary+ul{margin-top:.75rem}
 .product-page .layout>.panel{margin-bottom:1.25rem;padding:.7rem 1rem}
 .product-page .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
 .product-page h1{margin-bottom:1.5rem;font-size:clamp(1.9rem,4vw,2.75rem)}
-.product-detail{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);grid-template-areas:"visual options" "summary options";gap:1rem 1.5rem;align-items:start}
+.product-detail{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);grid-template-areas:"visual options" "summary options" "delivery delivery";gap:1rem 1.5rem;align-items:start}
 .product-figure{grid-area:visual;margin:0}
 .product-figure figcaption{padding-top:.5rem;font-size:.875rem;color:#485970}
 .card-preview{display:grid;place-items:center;min-height:17rem;border-radius:1rem;background:radial-gradient(ellipse at 20% 90%,#2478a5,#14243a 70%);overflow:hidden;padding:1rem}
@@ -71,7 +71,15 @@ summary+ul{margin-top:.75rem}
 .selection-summary{margin:1rem 0;padding-block:.75rem;border-block:1px solid #d7e1ea}
 .selection-summary div{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.15rem 0}
 .selection-summary dd{margin:0;text-align:right;font-weight:600}
-@media(max-width:48rem){.product-detail{grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "options" "summary"}.card-preview{min-height:13rem}}
+@media(max-width:48rem){.product-detail{grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "options" "delivery" "summary"}.card-preview{min-height:13rem}}
+.design-delivery{grid-area:delivery;padding:1.25rem}
+.design-delivery fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}
+.design-delivery legend{margin-bottom:.5rem}
+.field-note{margin:.65rem 0 0;font-size:.875rem;color:#485970}
+.option-choice:has(:disabled){opacity:.48;cursor:not-allowed}
+.option-choice strong{margin-inline-start:.35rem;font-size:.9rem}
+.share-config{margin-top:1rem;background:#14243a;color:white;border:0;border-radius:.5rem;padding:.7rem 1rem;font:inherit;cursor:pointer}
+.share-config:focus-visible{outline:3px solid #0079a8;outline-offset:3px}
 </style>
 <script defer src="assets/v38/catalog/catalog.js"></script>
 </head>

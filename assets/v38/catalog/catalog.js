@@ -93,11 +93,16 @@ function showConfiguration(config) {
   const price = element('p', '', 'configuration-price');
   price.setAttribute('role', 'status');
   const selections = element('dl', '', 'selection-summary');
+  const share = element('button', 'Seçim bağlantısını kopyala', 'share-config');
+  share.type = 'button';
+  const feedback = element('p');
+  feedback.setAttribute('role', 'status');
   summary.append(element('h2', 'Fiyat özeti'), price, selections,
-    element('p', 'Test fiyatı. Satış tutarı üretici tarifesi onaylandığında belirlenecek.'));
+    element('p', 'Test fiyatı. Satış tutarı üretici tarifesi onaylandığında belirlenecek.'), share, feedback);
 
   const form = element('form', '', 'card configuration');
   form.append(element('h2', 'Kartvizitinizi yapılandırın'));
+  const quantityPrices = [];
   const fields = config.options.map(option => {
     const field = element('fieldset');
     field.append(element('legend', option.label));
@@ -107,22 +112,77 @@ function showConfiguration(config) {
       const input = element('input');
       input.type = 'radio';
       input.name = option.id;
+      input.value = String(index);
       input.checked = index === 0;
       label.append(input, element('span', value.label));
+      if (option.id === 'quantity') {
+        const amount = element('strong');
+        quantityPrices.push(amount);
+        label.append(amount);
+      }
       choices.append(label);
       return input;
     });
     field.append(choices);
+    if (option.id === 'check') field.append(element('p', 'Ölçü, taşma payı ve çözünürlük için teknik dosya kontrolü.', 'field-note'));
     form.append(field);
     return inputs;
+  });
+  const delivery = element('section', '', 'card design-delivery');
+  delivery.append(element('h2', 'Tasarımınızı nasıl hazırlayacaksınız?'));
+  const methods = element('fieldset');
+  methods.append(element('legend', 'Tasarım teslimi'));
+  const deliveryChoices = element('div', '', 'option-grid');
+  const deliveryInputs = ['Dosyamı yükle', 'Dosyamı sonra yükle', 'Tasarım desteği al'].map((name, index) => {
+    const input = element('input');
+    input.type = 'radio';
+    input.name = 'design-delivery';
+    input.checked = index === 1;
+    const label = element('label', '', 'option-choice');
+    label.append(input, element('span', name));
+    deliveryChoices.append(label);
+    return input;
+  });
+  methods.append(deliveryChoices);
+  const fileField = element('div');
+  const file = element('input');
+  file.id = 'design-file';
+  file.type = 'file';
+  file.accept = '.pdf,.ai,.psd,.jpg,.jpeg,.png';
+  const fileLabel = element('label', 'Baskı dosyasını seç');
+  fileLabel.htmlFor = file.id;
+  fileField.append(fileLabel, file);
+  const deliveryNote = element('p', '', 'field-note');
+  delivery.append(methods, fileField, deliveryNote);
+
+  config.options.forEach((option, index) => {
+    const saved = params.get('secim-' + option.id);
+    const match = fields[index].find(input => input.value === saved);
+    if (match) match.checked = true;
   });
   const currency = new Intl.NumberFormat('tr-TR', {style: 'currency', currency: 'TRY'});
   function update() {
     let total = 0;
+    let quantityBase = 0;
+    let services = 0;
+    const offset = fields[0][1].checked;
+    config.options.forEach((option, index) => {
+      const inputs = fields[index];
+      inputs.forEach((input, choice) => {
+        input.disabled = offset && Boolean(option.values[choice].digitalOnly);
+      });
+      const unavailable = inputs.find(input => input.checked && input.disabled);
+      if (unavailable) {
+        unavailable.checked = false;
+        inputs.find(input => !input.disabled).checked = true;
+      }
+    });
     const rows = config.options.map((option, index) => {
       const selected = fields[index].findIndex(input => input.checked);
       const choice = option.values[selected];
       total += choice.price;
+      if (option.id === 'quantity') quantityBase = choice.price;
+      if (option.id === 'check') services = choice.price;
       if (option.id === 'orientation') preview.dataset.vertical = String(selected === 1);
       if (option.id === 'print') preview.dataset.double = String(selected === 1);
       if (option.id === 'size') {
@@ -133,13 +193,47 @@ function showConfiguration(config) {
       row.append(element('dt', option.label), element('dd', choice.label));
       return row;
     });
-    price.textContent = currency.format(total / 100);
-    selections.replaceChildren(...rows);
+    const wantsDesign = deliveryInputs[2].checked;
+    if (wantsDesign) services += config.designServicePrice;
+    if (wantsDesign) total += config.designServicePrice;
+    const quantity = config.options.find(option => option.id === 'quantity');
+    quantityPrices.forEach((node, index) => {
+      node.textContent = currency.format((total - quantityBase + quantity.values[index].price) / 100);
+    });
+    const breakdown = [['Baskı', total - services], ['Ek hizmetler', services]].map(([name, amount]) => {
+      const row = element('div');
+      row.append(element('dt', name), element('dd', currency.format(amount / 100)));
+      return row;
+    });
+    price.textContent = 'Örnek toplam · ' + currency.format(total / 100);
+    selections.replaceChildren(...breakdown, ...rows);
+    fileField.hidden = !deliveryInputs[0].checked;
+    if (fileField.hidden) file.value = '';
+    deliveryNote.textContent = wantsDesign ? 'Tasarım desteği örnek toplama eklendi.'
+      : deliveryInputs[0].checked ? 'Dosya bu önizlemede yalnızca cihazınızda seçilir.'
+      : 'Dosyanızı siparişten sonra iletme seçeneği.';
+    feedback.textContent = '';
   }
   form.addEventListener('change', update);
+  delivery.addEventListener('change', update);
+  const method = params.get('tasarim');
+  if (['0', '1', '2'].includes(method)) deliveryInputs[Number(method)].checked = true;
+  share.addEventListener('click', async () => {
+    const url = new URL(location.href);
+    config.options.forEach((option, index) => {
+      url.searchParams.set('secim-' + option.id, fields[index].find(input => input.checked).value);
+    });
+    url.searchParams.set('tasarim', String(deliveryInputs.findIndex(input => input.checked)));
+    try {
+      await navigator.clipboard.writeText(url.href);
+      feedback.textContent = 'Seçim bağlantısı kopyalandı.';
+    } catch {
+      feedback.replaceChildren(link('Seçim bağlantısını aç', url.href));
+    }
+  });
   update();
   content.className = 'product-detail';
-  content.replaceChildren(figure, form, summary);
+  content.replaceChildren(figure, form, summary, delivery);
 }
 
 async function start() {
