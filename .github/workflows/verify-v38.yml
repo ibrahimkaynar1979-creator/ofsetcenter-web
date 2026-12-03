@@ -1,0 +1,19 @@
+name: Verify V38 integrity
+on:
+  push:
+    branches: [v38-modular]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact reproducibility
+        run: |
+          python3 scripts/build-v38.py
+          git diff --exit-code -- ofsetcenter-v38.html assets/v38/css
+          test "$(find assets/v38/css -name 'block-*.css' -type f | wc -l)" -eq 38
+          test -z "$(git ls-files --others --exclude-standard -- assets/v38/css ofsetcenter-v38.html)"
+          echo 'V38 reproducibility verified'
