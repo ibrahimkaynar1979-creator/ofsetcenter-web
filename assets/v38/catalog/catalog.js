@@ -163,15 +163,22 @@ function showConfiguration(config) {
   const delivery = element('section', '', 'card design-delivery');
   delivery.append(element('h2', 'Tasarımınızı nasıl hazırlayacaksınız?'));
   const methods = element('fieldset');
-  methods.append(element('legend', 'Tasarım teslimi'));
+  methods.append(element('legend', 'Tasarım teslim yöntemi', 'visually-hidden'));
   const deliveryChoices = element('div', '', 'option-grid');
-  const deliveryInputs = ['Dosyamı yükle', 'Dosyamı sonra yükle', 'Tasarım desteği al'].map((name, index) => {
+  const deliveryOptions = [
+    ['Dosyamı yükle', 'Baskıya hazır dosyanızı cihazınızdan seçin.'],
+    ['Dosyamı sonra yükle', 'Dosya seçmeden baskı ayarlarınızı hazırlayın.'],
+    ['Tasarım desteği al', 'Tasarım hizmetini fiyat hesabına ekleyin.']
+  ];
+  const deliveryInputs = deliveryOptions.map(([name, description], index) => {
     const input = element('input');
     input.type = 'radio';
     input.name = 'design-delivery';
     input.checked = index === 1;
     const label = element('label', '', 'option-choice');
-    label.append(input, element('span', name));
+    const copy = element('span', '', 'delivery-copy');
+    copy.append(element('strong', name), element('span', description));
+    label.append(input, copy);
     deliveryChoices.append(label);
     return input;
   });

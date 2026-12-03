@@ -142,3 +142,23 @@ summary+ul{margin-top:.75rem}
 }
 
 .product-store .price-details{margin:.35rem 0 .7rem;font-size:.88rem}
+
+.product-store .product-order>.price-summary,
+.product-store .product-order>.design-delivery{grid-area:auto}
+.product-store .product-order{grid-template-columns:minmax(0,1fr)}
+.product-store .configuration [data-option]{display:flow-root}
+.product-store .configuration [data-option] legend{float:left;width:32%;padding:.4rem .5rem .4rem 0}
+.product-store .configuration [data-option] .option-grid{margin-inline-start:32%}
+.product-store .configuration [data-option] .field-note{clear:both;margin-inline-start:32%}
+.product-store .configuration [data-option=quantity] .option-choice{justify-content:start}
+.product-store .product-order .price-summary{background:#ecf9fc;border:1px solid #a9dbe5;border-left:4px solid #087e9f}
+.product-store .design-delivery .option-choice{padding:.8rem;align-items:flex-start;gap:.75rem;min-height:3.75rem}
+.product-store .design-delivery .option-choice input{flex:none;margin-top:.15rem}
+.product-store .delivery-copy{display:grid;gap:.2rem}
+.product-store .delivery-copy span{color:#485970;font-size:.85rem}
+.product-store .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:44rem){
+  .product-store .configuration [data-option] legend{float:none;width:auto;padding:0}
+  .product-store .configuration [data-option] .option-grid,
+  .product-store .configuration [data-option] .field-note{margin-inline-start:0}
+}
