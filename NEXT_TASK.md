@@ -1,5 +1,3 @@
-# Next task — V38
+# Next task — catalog
 
-GitHub integrity workflow succeeded for 215afc06a7233f78adaa5b489b73a582384baf44. Vercel preview READY; HTML and CSS blocks 01 and 38 returned HTTP 200. Preview: https://ofsetcenter-598mk2smc-ibos2.vercel.app/ofsetcenter-v38.html. Browser visual and interaction checks remain pending. Main unchanged.
-
-Next: browser desktop/mobile visual and interaction checks; then request approval before production promotion. After approval proceed to product categories.
+Catalog: existing 15 categories and 246 product/service entries extracted to assets/v38/catalog/categories.json (91fddcf). Four menu aliases normalized. Next: build standalone category listing/detail UI using JSON, then preview and browser tests. Production unchanged; V38 visual approval still pending.
