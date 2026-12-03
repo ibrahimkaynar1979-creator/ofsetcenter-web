@@ -132,12 +132,15 @@ function showConfiguration(config) {
     element('p', 'Test fiyatı. Satış tutarı üretici tarifesi onaylandığında belirlenecek.'), share, feedback);
 
   const form = element('form', '', 'card configuration');
-  form.append(element('h2', 'Baskı seçenekleri'));
+  form.append(element('h2', 'Fiyat hesapla'));
   const quantityPrices = [];
+  const selects = [];
   const fields = config.options.map(option => {
     const field = element('fieldset');
     field.dataset.option = option.id;
-    field.append(element('legend', option.label));
+    const legend = element('legend', option.label);
+    legend.id = 'print-label-' + option.id;
+    field.append(legend);
     const choices = element('div', '', 'option-grid');
     const inputs = option.values.map((value, index) => {
       const label = element('label', '', 'option-choice');
@@ -155,7 +158,22 @@ function showConfiguration(config) {
       choices.append(label);
       return input;
     });
-    field.append(choices);
+    if (option.id === 'quantity') {
+      field.append(choices);
+    } else {
+      const select = element('select', '', 'print-select');
+      select.setAttribute('aria-labelledby', legend.id);
+      for (const [index, value] of option.values.entries()) {
+        const item = element('option', value.label);
+        item.value = String(index);
+        select.append(item);
+      }
+      select.addEventListener('change', () => {
+        inputs.forEach((input, index) => { input.checked = index === Number(select.value); });
+      });
+      selects.push({select, inputs});
+      field.append(select);
+    }
     if (option.id === 'check') field.append(element('p', 'Ölçü, taşma payı ve çözünürlük için teknik dosya kontrolü.', 'field-note'));
     form.append(field);
     return inputs;
@@ -197,7 +215,7 @@ function showConfiguration(config) {
   config.options.forEach((option, index) => {
     const saved = params.get('secim-' + option.id);
     const match = fields[index].find(input => input.value === saved);
-    if (match) match.checked = true;
+    if (match) fields[index].forEach(input => { input.checked = input === match; });
   });
   const currency = new Intl.NumberFormat('tr-TR', {style: 'currency', currency: 'TRY'});
   function update() {
@@ -216,6 +234,10 @@ function showConfiguration(config) {
         inputs.find(input => !input.disabled).checked = true;
       }
     });
+    for (const {select, inputs} of selects) {
+      inputs.forEach((input, index) => { select.options[index].disabled = input.disabled; });
+      select.value = inputs.find(input => input.checked).value;
+    }
     const rows = config.options.map((option, index) => {
       const selected = fields[index].findIndex(input => input.checked);
       const choice = option.values[selected];
@@ -272,9 +294,9 @@ function showConfiguration(config) {
   });
   update();
   content.className = 'product-detail';
-  const order = element('aside', '', 'product-order');
-  order.append(summary, delivery);
-  content.replaceChildren(figure, form, order);
+  const optionsPanel = element('div', '', 'product-calculator');
+  optionsPanel.append(document.querySelector('#product-intro'), form, summary);
+  content.replaceChildren(figure, optionsPanel, delivery);
 }
 
 async function start() {

@@ -31,3 +31,5 @@
 - Ürün sayfası Ofsetcenter görsel kimliğiyle üç sütunlu vitrine dönüştürüldü. Ürün görseli, canlı seçim önizlemesi, sıkı baskı formu ve tasarım teslim paneli eklendi.
 
 - Fiyat özeti sağ kolonda ilk sıraya alındı. Masaüstü baskı formu etiket ve kontrolü aynı satırda gösteriyor. Tasarım teslim seçenekleri açıklamalı seçim kartlarına dönüştürüldü.
+
+- Kullanıcının tasarımı kullanma izni beyanıyla referans yerleşimi uygulandı. Ürün görseli solda, açılır seçimli fiyat formu ortada, tasarım teslim kartları sağda.

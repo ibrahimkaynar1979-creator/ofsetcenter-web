@@ -9,3 +9,5 @@
 - Standart Kartvizit sayfası `standart-kartvizit.html` adresinde. Yayın onayında ürün adresinin canonical etiketini canlı alan adıyla doğrula, noindex etiketini kaldır ve ürün adresini site haritasına ekle. Önizlemede noindex etkin.
 
 - Kartvizit vitrininde fiyat özeti, yeni teslim kartları ve görsel önizlemeyi masaüstü ve mobilde kontrol et.
+
+- Referans düzenin masaüstü ve mobil görünümünü, özellikle açılır seçenekleri ve adet-fiyat satırlarını doğrula.
