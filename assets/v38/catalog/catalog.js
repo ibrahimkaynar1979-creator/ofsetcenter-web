@@ -78,33 +78,68 @@ function showProducts(category) {
 }
 
 function showConfiguration(config) {
-  const panel = element('section', '', 'card configuration');
-  panel.append(element('h2', 'Baskı seçenekleri'));
-  const form = element('div', '', 'configuration-fields');
-  const selects = config.options.map(option => {
-    const field = element('div');
-    const label = element('label', option.label);
-    const select = element('select');
-    select.id = 'config-' + option.id;
-    label.htmlFor = select.id;
-    for (const value of option.values) select.append(element('option', value.label));
-    field.append(label, select);
-    form.append(field);
-    return select;
-  });
+  main.classList.add('product-page');
+  document.querySelector('#category-menu').open = false;
+  breadcrumb.append(' / ' + productName);
+
+  const preview = element('div', '', 'card-preview');
+  const sample = element('div', '', 'sample-card');
+  sample.append(element('strong', 'Ofsetcenter'), element('span', 'Baskı ve tasarım'));
+  preview.append(sample);
+  const figure = element('figure', '', 'product-figure');
+  figure.append(preview, element('figcaption', 'Temsili kartvizit görünümü'));
+
+  const summary = element('section', '', 'card price-summary');
   const price = element('p', '', 'configuration-price');
   price.setAttribute('role', 'status');
+  const selections = element('dl', '', 'selection-summary');
+  summary.append(element('h2', 'Fiyat özeti'), price, selections,
+    element('p', 'Test fiyatı. Satış tutarı üretici tarifesi onaylandığında belirlenecek.'));
+
+  const form = element('form', '', 'card configuration');
+  form.append(element('h2', 'Kartvizitinizi yapılandırın'));
+  const fields = config.options.map(option => {
+    const field = element('fieldset');
+    field.append(element('legend', option.label));
+    const choices = element('div', '', 'option-grid');
+    const inputs = option.values.map((value, index) => {
+      const label = element('label', '', 'option-choice');
+      const input = element('input');
+      input.type = 'radio';
+      input.name = option.id;
+      input.checked = index === 0;
+      label.append(input, element('span', value.label));
+      choices.append(label);
+      return input;
+    });
+    field.append(choices);
+    form.append(field);
+    return inputs;
+  });
   const currency = new Intl.NumberFormat('tr-TR', {style: 'currency', currency: 'TRY'});
-  function updatePrice() {
-    const total = selects.reduce((sum, select, index) =>
-      sum + config.options[index].values[select.selectedIndex].price, 0);
-    price.textContent = 'Örnek toplam · ' + currency.format(total / 100);
+  function update() {
+    let total = 0;
+    const rows = config.options.map((option, index) => {
+      const selected = fields[index].findIndex(input => input.checked);
+      const choice = option.values[selected];
+      total += choice.price;
+      if (option.id === 'orientation') preview.dataset.vertical = String(selected === 1);
+      if (option.id === 'print') preview.dataset.double = String(selected === 1);
+      if (option.id === 'size') {
+        sample.style.setProperty('--card-ratio', selected === 1 ? '90 / 50' : '85 / 55');
+        sample.style.setProperty('--vertical-ratio', selected === 1 ? '50 / 90' : '55 / 85');
+      }
+      const row = element('div');
+      row.append(element('dt', option.label), element('dd', choice.label));
+      return row;
+    });
+    price.textContent = currency.format(total / 100);
+    selections.replaceChildren(...rows);
   }
-  form.addEventListener('change', updatePrice);
-  updatePrice();
-  panel.append(form, price, element('p', 'Test fiyatıdır. Satış fiyatı, üretici tarifesi ve vergi bilgileri onaylandığında belirlenecek.'));
+  form.addEventListener('change', update);
+  update();
   content.className = 'product-detail';
-  content.replaceChildren(panel);
+  content.replaceChildren(figure, form, summary);
 }
 
 async function start() {
