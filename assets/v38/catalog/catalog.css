@@ -279,3 +279,22 @@ summary+ul{margin-top:.75rem}
  .reference-layout .store-utility nav div{gap:.3rem .7rem;flex-wrap:wrap}
  .reference-layout .product-detail{grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "calculator" "delivery"}
 }
+
+.reference-layout .product-guide{max-width:none;margin-top:1.75rem}
+.reference-layout .guide-nav{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;border:0;border-bottom:1px solid #dce6ed;border-radius:0;background:transparent}
+.reference-layout .guide-nav a{padding:.8rem 1rem;background:transparent;color:var(--oc-navy);text-decoration:none;border-radius:.5rem .5rem 0 0;border:1px solid transparent}
+.reference-layout .guide-nav a:hover{background:white}
+.reference-layout .guide-nav a[aria-current]{background:white;border-color:#dce6ed;border-bottom-color:white;box-shadow:inset 0 3px var(--oc-cyan);color:#006587;margin-bottom:-1px}
+.reference-layout .product-guide section{padding:clamp(1rem,4vw,2.65rem) max(clamp(1rem,4vw,2.65rem),calc((100% - 59rem)/2));border-radius:0 0 .65rem .65rem;border-top:0}
+.reference-layout .product-guide section h2{font-size:clamp(1.2rem,2vw,1.55rem)}
+.reference-layout .product-guide section h3{color:var(--oc-navy)}
+.reference-layout .product-guide thead{background:var(--oc-navy);color:white}
+.reference-layout .product-guide tbody tr:nth-child(even){background:#f2f7fa}
+.reference-layout .product-guide #alternatifler{margin-top:1.6rem;padding:1.1rem 0 0;border:0;border-top:1px solid #dce6ed;background:transparent}
+.reference-layout .related .card{padding:1.15rem;border-top:3px solid var(--oc-cyan)}
+.reference-layout .related .card p{margin-top:.35rem}
+.reference-layout .store-footer{background:var(--oc-navy);color:white;border-top:3px solid var(--oc-cyan)}
+.reference-layout .store-footer .wrap,.reference-layout .store-footer nav{display:flex;align-items:center;gap:.85rem 1.5rem;flex-wrap:wrap}
+.reference-layout .store-footer .wrap{justify-content:space-between;padding-block:1.25rem}
+.reference-layout .store-footer a{color:white}
+.reference-layout .footer-brand{font-weight:800;text-decoration:none}

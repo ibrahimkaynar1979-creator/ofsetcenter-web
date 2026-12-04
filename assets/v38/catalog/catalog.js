@@ -438,6 +438,37 @@ document.addEventListener('click', event => {
   dialog.showModal();
 });
 
+function initializeProductGuide() {
+  const navigation = document.querySelector('.guide-nav');
+  if (!navigation) return;
+  const tabs = Array.from(navigation.querySelectorAll('a[href^="#"]'));
+  const sections = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+  if (!sections.length || sections.some(section => !section)) return;
+
+  function selectSection(hash) {
+    const active = tabs.findIndex(tab => tab.hash === hash);
+    const selected = active < 0 ? 0 : active;
+    tabs.forEach((tab, index) => {
+      sections[index].hidden = index !== selected;
+      if (index === selected) tab.setAttribute('aria-current', 'location');
+      else tab.removeAttribute('aria-current');
+    });
+  }
+  selectSection(location.hash);
+  window.addEventListener('hashchange', () => selectSection(location.hash));
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !tabs.some(tab => tab.hash === link.hash)) return;
+    selectSection(link.hash);
+    if (navigation.contains(link)) {
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    }
+  });
+}
+
+initializeProductGuide();
 start().catch(() => {
   if (!standardCardPage) setTitle('Katalog yüklenemedi');
   status.hidden = false;

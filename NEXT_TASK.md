@@ -17,3 +17,5 @@
 - Kartvizit vitrininin V38 kurumsal tipografi ve renklerini önizlemede kontrol et.
 
 - Ürün ekranının üst bölümünü ve üç sütunlu alanını iki onay görseliyle masaüstünde karşılaştır.
+
+- Kartvizit bölüm bağlantılarını ve sekmelerini mobil ve masaüstünde kontrol et.

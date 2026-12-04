@@ -39,3 +39,5 @@
 - Kartvizit vitrini V38 ana sayfanın Inter yazı tipi ve lacivert, camgöbeği, magenta kurumsal renklerine uyarlandı.
 
 - V38 üst bölümünün sırası ürün sayfasına uygulandı. Ürün alanının sütun oranları ve tasarım kartlarının yerleşimi gönderilen referansa uyarlandı. Önizlemede çalışmayan ticari özellikler bilgi mesajıyla işaretlendi.
+
+- Kartvizit devamına sekmeli ürün içeriği, ilgili ürünler ve kurumsal alt bölüm eklendi. İçerik kaynak HTML'de erişilebilir ve bölüm bağlantıları doğrudan açılabilir.
