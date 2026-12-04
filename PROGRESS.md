@@ -45,3 +45,5 @@
 - Kartvizit sayfasında canlı toplam üste taşındı, adet seçimi fiyat satırlarında birleştirildi, ek ayarlar ve teslim seçenekleri sadeleştirildi. Ürün galerisi, ilgili ürün görselleri ve beş sekmeli rehber eklendi.
 
 - Kartvizit vitrini ürün küçük görselleri, birleşik fiyat paneli, kompakt teslim seçenekleri ve daha dengeli alt bölümlerle yenilendi. V38 başlık ve ürün işlevleri korundu.
+
+- Beş teslim kartı geri getirildi. Standart Kartvizit fiyatı birim maliyet, hizmetler, örnek KDV, kargo durumu ve paylaşılabilir KDV görünümüyle genişletildi.

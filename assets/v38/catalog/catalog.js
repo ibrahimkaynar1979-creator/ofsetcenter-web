@@ -168,9 +168,10 @@ function showConfiguration(config) {
   share.type = 'button';
   const feedback = element('p');
   feedback.setAttribute('role', 'status');
+  const priceBreakdown = element('dl', '', 'price-breakdown');
   const priceDetails = element('details', '', 'price-details');
-  priceDetails.append(element('summary', 'Fiyat ve seçim ayrıntıları'), selections);
-  summary.append(priceDetails, element('p', 'Önizleme fiyatı. Satış tutarı üretici tarifesi onaylandığında belirlenir.'));
+  priceDetails.append(element('summary', 'Baskı ve tasarım seçimleri'), selections);
+  summary.append(priceBreakdown, priceDetails, element('p', 'Tutarlar ve KDV örnektir. Kargo bedeli ve teslim süresi bu önizlemede hesaplanmaz.'));
 
   const form = element('form', '', 'card configuration');
   form.append(element('h2', 'Fiyat hesapla'));
@@ -235,10 +236,11 @@ function showConfiguration(config) {
   methods.append(element('legend', 'Tasarım teslim yöntemi', 'visually-hidden'));
   const deliveryChoices = element('div', '', 'option-grid');
   const deliveryOptions = [
-    ['Dosyam hazır', 'Baskıya hazır dosyanızı cihazınızdan seçin.'],
-    ['Dosyayı sonra ileteceğim', 'Baskı ayarlarınızı şimdi hazırlayın.'],
-    ['Tasarım desteği istiyorum', 'Tasarım hizmetini fiyat hesabına ekleyin.']
+    ['Dosyamı yükle', 'Baskıya hazır dosyanızı cihazınızdan seçin.'],
+    ['Dosyamı sonra yükle', 'Baskı ayarlarınızı şimdi hazırlayın.'],
+    ['Tasarım desteği al', 'Tasarım hizmetini fiyat hesabına ekleyin.']
   ];
+  const deliveryCards = [];
   const deliveryInputs = deliveryOptions.map(([name, description], index) => {
     const input = element('input');
     input.type = 'radio';
@@ -251,9 +253,28 @@ function showConfiguration(config) {
     icon.setAttribute('aria-hidden', 'true');
     label.dataset.delivery = String(index);
     label.append(input, icon, copy);
-    deliveryChoices.append(label);
+    deliveryCards.push(label);
     return input;
   });
+  function previewDesignAction(name, description, icon) {
+    const button = element('button', '', 'delivery-preview');
+    button.type = 'button';
+    button.dataset.previewMessage = name + ' özelliği önizlemede hazırlık aşamasında.';
+    const symbol = element('span', icon, 'delivery-icon');
+    symbol.setAttribute('aria-hidden', 'true');
+    const copy = element('span', '', 'delivery-copy');
+    copy.append(element('strong', name), element('span', description));
+    button.append(symbol, copy);
+    return button;
+  }
+
+  deliveryChoices.append(
+    previewDesignAction('Tasarım Seç', 'Hazır şablonlardan bir tasarımla başlayın.', '▧'),
+    deliveryCards[0],
+    deliveryCards[2],
+    previewDesignAction('Online Tasarla', 'Kartvizitinizi tasarım stüdyosunda düzenleyin.', '▣'),
+    deliveryCards[1]
+  );
   methods.append(deliveryChoices);
   const fileField = element('div');
   const file = element('input');
@@ -272,6 +293,15 @@ function showConfiguration(config) {
     if (match) fields[index].forEach(input => { input.checked = input === match; });
   });
   const currency = new Intl.NumberFormat('tr-TR', {style: 'currency', currency: 'TRY'});
+  const includeTax = element('input');
+  includeTax.id = 'preview-vat';
+  includeTax.type = 'checkbox';
+  includeTax.checked = params.get('kdv') === 'dahil';
+  const taxLabel = element('label', 'Örnek KDV dahil', 'preview-tax');
+  taxLabel.htmlFor = includeTax.id;
+  taxLabel.prepend(includeTax);
+  const unitCurrency = new Intl.NumberFormat('tr-TR', {style: 'currency', currency: 'TRY', maximumFractionDigits: 3});
+  const vat = amount => Math.round(amount * config.previewVatPercent / 100);
   function update() {
     let total = 0;
     let quantityBase = 0;
@@ -312,16 +342,29 @@ function showConfiguration(config) {
     if (wantsDesign) services += config.designServicePrice;
     if (wantsDesign) total += config.designServicePrice;
     const quantity = config.options.find(option => option.id === 'quantity');
+    const showAmount = amount => includeTax.checked ? amount + vat(amount) : amount;
     quantityPrices.forEach((node, index) => {
-      node.textContent = currency.format((total - quantityBase + quantity.values[index].price) / 100);
+      const option = quantity.values[index];
+      const optionTotal = showAmount(total - quantityBase + option.price);
+      const units = Number(option.label.replaceAll('.', ''));
+      node.replaceChildren(element('span', currency.format(optionTotal / 100)),
+        element('small', unitCurrency.format(optionTotal / 100 / units) + ' / adet'));
     });
-    const breakdown = [['Baskı', total - services], ['Ek hizmetler', services]].map(([name, amount]) => {
+    const breakdown = [
+      ['Baskı bedeli', currency.format((total - services) / 100)],
+      ['Ek hizmetler', currency.format(services / 100)],
+      ['KDV hariç ara toplam', currency.format(total / 100)],
+      ['Örnek KDV (%' + config.previewVatPercent + ')', currency.format(vat(total) / 100)],
+      ['Kargo', 'Hesaplanmadı'],
+      ['KDV dahil, kargo hariç toplam', currency.format((total + vat(total)) / 100)]
+    ].map(([name, amount]) => {
       const row = element('div');
-      row.append(element('dt', name), element('dd', currency.format(amount / 100)));
+      row.append(element('dt', name), element('dd', amount));
       return row;
     });
-    price.textContent = currency.format(total / 100);
-    selections.replaceChildren(...breakdown, ...rows);
+    price.textContent = currency.format(showAmount(total) / 100);
+    priceBreakdown.replaceChildren(...breakdown);
+    selections.replaceChildren(...rows);
     fileField.hidden = !deliveryInputs[0].checked;
     if (fileField.hidden) file.value = '';
     deliveryNote.textContent = wantsDesign ? 'Tasarım desteği örnek toplama eklendi.'
@@ -338,6 +381,8 @@ function showConfiguration(config) {
     config.options.forEach((option, index) => {
       url.searchParams.set('secim-' + option.id, fields[index].find(input => input.checked).value);
     });
+    if (includeTax.checked) url.searchParams.set('kdv', 'dahil');
+    else url.searchParams.delete('kdv');
     url.searchParams.set('tasarim', String(deliveryInputs.findIndex(input => input.checked)));
     try {
       await navigator.clipboard.writeText(url.href);
@@ -355,7 +400,7 @@ function showConfiguration(config) {
   formBar.append(formHeading, share);
   const totalPanel = element('div', '', 'calculator-total');
   totalPanel.append(element('span', 'Örnek toplam'), price);
-  formBar.after(totalPanel, feedback);
+  formBar.after(totalPanel, taxLabel, feedback);
   form.append(summary);
   optionsPanel.append(document.querySelector('#product-intro'), form);
   content.replaceChildren(figure, optionsPanel, delivery);
@@ -418,7 +463,7 @@ async function start() {
     if (!standardCardPage) {
       const destination = new URL(catalogUrl(category, group[0], productName), location.href);
       for (const [key, value] of params) {
-        if (key.startsWith('secim-') || key === 'tasarim') destination.searchParams.set(key, value);
+        if (key.startsWith('secim-') || key === 'tasarim' || key === 'kdv') destination.searchParams.set(key, value);
       }
       destination.hash = location.hash;
       location.replace(destination.href);

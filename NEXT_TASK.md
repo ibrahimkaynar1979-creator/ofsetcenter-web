@@ -23,3 +23,5 @@
 - Yenilenen kartvizit fiyat akışını ve galeriyi üretici verileriyle doğrula.
 
 - Kartvizit vitrinini mobil ve masaüstü tarayıcıda görsel olarak kontrol et.
+
+- Önizleme KDV oranı, üretici fiyatı ve kargo entegrasyonunu gerçek satış verileriyle değiştir.

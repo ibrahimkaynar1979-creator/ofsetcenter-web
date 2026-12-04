@@ -123,5 +123,6 @@
       ]
     }
   ],
-  "designServicePrice": 12500
+  "designServicePrice": 12500,
+  "previewVatPercent": 20
 }
