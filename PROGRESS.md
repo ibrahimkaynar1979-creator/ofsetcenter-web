@@ -55,3 +55,5 @@
 - Mobil kartvizit referansı uygulandı: ikonlu sabit başlık, Poppins, görsel öncelikli akış, sabit canlı fiyat, ardışık ürün bilgileri, yatay ilgili ürünler ve gruplu footer.
 
 - Mobil logo büyütüldü. Footer dört gruba ayrıldı ve referansın başlık, ayırıcı ve alt bilgi düzeni uygulandı.
+
+- Mobil logonun görüntü yüksekliği artırıldı. Footer’a V38 sitesinde kullanılan WhatsApp desteği ve dört farklı kategoriden ürün bağlantısı eklendi.

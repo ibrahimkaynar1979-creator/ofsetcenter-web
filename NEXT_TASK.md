@@ -33,3 +33,5 @@
 - Mobil fiyat çubuğunu ve ikona bağlı aramayı 462 px ekran genişliğinde tarayıcıda doğrula. Kargo, yorumlar ve ödeme alanları gerçek veriler bekliyor.
 
 - Ofsetcenter iletişim, sosyal hesap, ödeme, kargo ve ETBİS bilgileri doğrulandığında footer’a ekle.
+
+- V38 WhatsApp bağlantısı footer’da. E-posta, adres, çalışma saatleri ve diğer işletme bilgileri için doğrulanmış kaynak bekleniyor.

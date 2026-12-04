@@ -477,3 +477,10 @@ summary+ul{margin-top:.75rem}
   .refined-product .store-footer .footer-groups{grid-template-columns:1fr;gap:1.8rem;margin-top:0}
   .refined-product .footer-groups section{gap:.5rem}
 }
+
+.refined-product .footer-groups .footer-contact{color:white;font-weight:600}
+@media(max-width:760px){
+  .refined-product header .store-masthead{min-height:3.85rem}
+  .refined-product .store-logo{width:min(100%,12.5rem)}
+  .refined-product .store-logo img{max-height:62px}
+}
