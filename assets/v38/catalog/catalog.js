@@ -123,7 +123,7 @@ function showConfiguration(config) {
     ['Ön ve arka yüz', 'kartvizit-yuzler.webp', 'Kartvizitin ön ve arka yüzü'],
     ['Kâğıt kenarı', 'kartvizit-kenar.webp', 'Kartvizit kâğıdının yakın çekim kenarı'],
     ['Elde görünüm', 'kartvizit-elde.webp', 'Elde tutulan kartvizit'],
-    ['Seçim önizlemesi', null, 'Ölçü, tasarım yönü ve baskı yüzü önizlemesi']
+    ['Canlı önizleme', null, 'Ölçü, tasarım yönü ve baskı yüzü önizlemesi']
   ];
   const buttons = gallery.map(([label, file], index) => {
     const button = element('button');
@@ -138,7 +138,7 @@ function showConfiguration(config) {
       icon.setAttribute('aria-hidden', 'true');
       button.append(icon);
     }
-    button.append(element('span', label));
+    button.append(element('span', label, file ? '' : 'gallery-preview-label'));
     button.type = 'button';
     button.addEventListener('click', () => showView(index));
     views.append(button);
@@ -170,6 +170,7 @@ function showConfiguration(config) {
   feedback.setAttribute('role', 'status');
   const fixedPrice = element('strong');
   const fixedPriceText = element('span');
+  const priceContext = element('small', '', 'price-context');
   const priceBreakdown = element('dl', '', 'price-breakdown');
   const priceDetails = element('details', '', 'price-details');
   priceDetails.append(element('summary', 'Baskı ve tasarım seçimleri'), selections);
@@ -307,6 +308,7 @@ function showConfiguration(config) {
   function update() {
     let total = 0;
     let quantityBase = 0;
+    let selectedQuantity = '';
     let services = 0;
     const offset = fields[0][1].checked;
     config.options.forEach((option, index) => {
@@ -328,7 +330,10 @@ function showConfiguration(config) {
       const selected = fields[index].findIndex(input => input.checked);
       const choice = option.values[selected];
       total += choice.price;
-      if (option.id === 'quantity') quantityBase = choice.price;
+      if (option.id === 'quantity') {
+        quantityBase = choice.price;
+        selectedQuantity = choice.label;
+      }
       if (option.id === 'check') services = choice.price;
       if (option.id === 'orientation') preview.dataset.vertical = String(selected === 1);
       if (option.id === 'print') preview.dataset.double = String(selected === 1);
@@ -366,7 +371,8 @@ function showConfiguration(config) {
     });
     price.textContent = currency.format(showAmount(total) / 100);
     fixedPrice.textContent = price.textContent;
-    fixedPriceText.textContent = includeTax.checked ? 'Örnek fiyat · KDV dahil' : 'Örnek fiyat · KDV hariç';
+    priceContext.textContent = selectedQuantity + ' adet · ' + (includeTax.checked ? 'KDV dahil' : 'KDV hariç');
+    fixedPriceText.textContent = 'Örnek fiyat · ' + priceContext.textContent;
     priceBreakdown.replaceChildren(...breakdown);
     selections.replaceChildren(...rows);
     fileField.hidden = !deliveryInputs[0].checked;
@@ -401,10 +407,13 @@ function showConfiguration(config) {
   const formHeading = form.querySelector('h2');
   const formBar = element('div', '', 'calculator-bar');
   formHeading.before(formBar);
-  formBar.append(formHeading, share);
+  formBar.append(formHeading);
+  summary.append(share, feedback);
   const totalPanel = element('div', '', 'calculator-total');
-  totalPanel.append(element('span', 'Örnek toplam'), price);
-  formBar.after(totalPanel, taxLabel, feedback);
+  const totalLabel = element('div', '', 'calculator-total-label');
+  totalLabel.append(element('span', 'Örnek toplam'), priceContext);
+  totalPanel.append(totalLabel, price);
+  formBar.after(totalPanel, taxLabel);
   form.append(summary);
   const intro = document.querySelector('#product-intro');
   form.id = 'kartvizit-fiyat-hesapla';

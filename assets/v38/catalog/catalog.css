@@ -488,3 +488,14 @@ summary+ul{margin-top:.75rem}
 .refined-product .footer-preview-link{justify-self:start;padding:0;border:0;background:none;color:#cbd7e4;text-align:left;font:inherit;font-size:.9rem;cursor:pointer}
 .refined-product .footer-preview-link:hover{text-decoration:underline}
 .refined-product .footer-preview-link:focus-visible{outline:2px solid #0ca9df;outline-offset:3px}
+
+.refined-product .calculator-total-label{display:grid;gap:.16rem;min-width:0}
+.refined-product .price-context{font-size:.76rem;color:var(--oc-muted);font-weight:500}
+.refined-product .calculator-details .share-config{width:auto;margin-top:.7rem}
+.refined-product .calculator-details [role=status]:empty{display:none}
+@media(max-width:760px){
+  .refined-product .product-intro{background:none;border:0;border-radius:0;padding:.25rem 0}
+  .refined-product .product-intro p{margin:0}
+  .refined-product .gallery-views button span.gallery-preview-label{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:.65rem}
+  .refined-product .gallery-views button{min-width:0}
+}

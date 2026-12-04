@@ -59,3 +59,5 @@
 - Mobil logonun görüntü yüksekliği artırıldı. Footer’a V38 sitesinde kullanılan WhatsApp desteği ve dört farklı kategoriden ürün bağlantısı eklendi.
 
 - Kartvizit footer bağlantıları dört referans grubuna göre düzenlendi. İletişim merkezi mevcut WhatsApp desteğine bağlı, eksik sayfalar önizleme mesajı gösteriyor.
+
+- Mobil ürün başlığı sadeleştirildi, canlı önizleme etiketlendi, seçili adet ve KDV durumu fiyat yanında gösterildi. Paylaşım fiyat özetine taşındı.
