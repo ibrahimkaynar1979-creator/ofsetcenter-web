@@ -57,3 +57,5 @@
 - Mobil logo büyütüldü. Footer dört gruba ayrıldı ve referansın başlık, ayırıcı ve alt bilgi düzeni uygulandı.
 
 - Mobil logonun görüntü yüksekliği artırıldı. Footer’a V38 sitesinde kullanılan WhatsApp desteği ve dört farklı kategoriden ürün bağlantısı eklendi.
+
+- Kartvizit footer bağlantıları dört referans grubuna göre düzenlendi. İletişim merkezi mevcut WhatsApp desteğine bağlı, eksik sayfalar önizleme mesajı gösteriyor.

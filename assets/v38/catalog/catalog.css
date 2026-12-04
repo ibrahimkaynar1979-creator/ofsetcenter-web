@@ -484,3 +484,7 @@ summary+ul{margin-top:.75rem}
   .refined-product .store-logo{width:min(100%,12.5rem)}
   .refined-product .store-logo img{max-height:62px}
 }
+
+.refined-product .footer-preview-link{justify-self:start;padding:0;border:0;background:none;color:#cbd7e4;text-align:left;font:inherit;font-size:.9rem;cursor:pointer}
+.refined-product .footer-preview-link:hover{text-decoration:underline}
+.refined-product .footer-preview-link:focus-visible{outline:2px solid #0ca9df;outline-offset:3px}

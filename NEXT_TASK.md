@@ -35,3 +35,5 @@
 - Ofsetcenter iletişim, sosyal hesap, ödeme, kargo ve ETBİS bilgileri doğrulandığında footer’a ekle.
 
 - V38 WhatsApp bağlantısı footer’da. E-posta, adres, çalışma saatleri ve diğer işletme bilgileri için doğrulanmış kaynak bekleniyor.
+
+- Yayınlanan kurumsal, yasal ve sipariş takip sayfalarını footer’daki önizleme düğmelerine bağla.
