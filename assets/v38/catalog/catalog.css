@@ -415,3 +415,47 @@ summary+ul{margin-top:.75rem}
   .refined-product .mobile-menu-open .store-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .75rem;white-space:normal;overflow:visible;padding-block:.45rem}
   .refined-product .mobile-menu-open .store-categories>*{display:flex;align-items:center;min-height:44px;text-align:left;border-bottom:1px solid var(--oc-line)}
 }
+
+.refined-product .store-mobile-search,.refined-product .store-account svg,.refined-product .mobile-fixed-price{display:none}
+.refined-product .store-footer .wrap{display:block}
+.refined-product .store-footer .footer-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;margin-top:1rem}
+.refined-product .footer-groups section{display:grid;gap:.55rem}
+.refined-product .footer-groups h2{font-size:1rem;margin:0 0 .2rem}
+.refined-product .footer-groups a{color:#e0ecf4;text-decoration:none}
+.refined-product .footer-groups a:hover{text-decoration:underline}
+@media(max-width:760px){
+ .refined-product{font-family:Poppins,Arial,sans-serif;background:#fff}
+ .refined-product.has-mobile-price{padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
+ .refined-product header{position:sticky;top:0;z-index:15;background:#fff}
+ .refined-product header .store-masthead{grid-template-columns:44px minmax(0,1fr) auto;min-height:3.25rem}
+ .refined-product .store-logo{justify-self:start;width:min(100%,10.5rem)}
+ .refined-product .mobile-menu-ready .store-search{display:none}
+ .refined-product .mobile-search-open .store-search{display:flex}
+ .refined-product .store-actions>.store-account,.refined-product .store-actions>.store-mobile-search{display:grid;place-items:center;width:44px;height:44px;color:var(--oc-navy)}
+ .refined-product .store-account svg,.refined-product .store-mobile-search svg{display:block;width:23px;height:23px}
+ .refined-product .store-account span{display:none}
+ .refined-product .store-actions{gap:0}
+ .refined-product .product-detail{grid-template-areas:"visual" "intro" "calculator" "delivery"}
+ .refined-product .product-intro .mobile-price-link{display:none}
+ .refined-product .product-intro{background:#f1f6f9;padding:.65rem;border-radius:.4rem}
+ .refined-product .product-intro h1{font-weight:600;font-size:1.25rem}
+ .refined-product .product-intro p{font-size:.83rem}
+ .refined-product .product-photo,.refined-product .card-preview{aspect-ratio:1}
+ .refined-product .product-figure{padding:.25rem;border-radius:.4rem;box-shadow:none}
+ .refined-product .gallery-views{gap:.25rem}
+ .refined-product .gallery-views button span:not(.preview-tile){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .refined-product .gallery-views button{min-height:44px}
+ .refined-product .configuration{border-radius:.35rem;box-shadow:none;scroll-margin-top:4rem}
+ .refined-product .configuration .print-select{min-height:2.75rem}
+ .refined-product .product-guide .guide-nav{display:none}
+ .refined-product .product-guide section{padding:1.35rem 0;border:0;background:transparent;scroll-margin-top:4rem}
+ .refined-product .product-guide section h2{font-size:1.25rem;font-weight:600;border-bottom:2px solid var(--oc-cyan);padding-bottom:.45rem}
+ .refined-product .product-guide section p,.refined-product .product-guide section li{font-size:.96rem;line-height:1.65}
+ .refined-product .product-guide table{font-size:.85rem}
+ .refined-product .related{display:grid;grid-auto-flow:column;grid-auto-columns:88%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem}
+ .refined-product .related .card{display:block;scroll-snap-align:start}
+ .refined-product .related img{aspect-ratio:4/3;margin-bottom:.6rem}
+ .refined-product .store-footer .footer-groups{grid-template-columns:1fr;gap:1.25rem}
+ .refined-product .mobile-fixed-price{display:flex;align-items:center;justify-content:space-between;gap:.45rem;position:fixed;inset:auto 0 0;z-index:14;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));min-height:3.5rem;border-top:1px solid #d8e3ec;background:white;color:#005d78;text-decoration:none;box-shadow:0 -4px 16px #11243b12;font-size:.85rem}
+ .refined-product .mobile-fixed-price strong{margin-inline-start:auto;white-space:nowrap;font-size:1.05rem}
+}

@@ -29,3 +29,5 @@
 - Mobil kartvizit düzenini 320, 390 ve 462 px genişliklerde tarayıcıda doğrula.
 
 - Mobil başlıkta menü ve aramayı tarayıcıda doğrula.
+
+- Mobil fiyat çubuğunu ve ikona bağlı aramayı 462 px ekran genişliğinde tarayıcıda doğrula. Kargo, yorumlar ve ödeme alanları gerçek veriler bekliyor.

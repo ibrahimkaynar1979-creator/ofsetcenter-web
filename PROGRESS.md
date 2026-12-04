@@ -51,3 +51,5 @@
 - 462 px mobil ekran görüntülerine göre ürün başlığı galeri önüne, fiyat kısayolu başlığa alındı. Küçük görseller tek sıraya, bilgi sekmeleri yatay şeride, ilgili ürünler kompakt listeye geçirildi.
 
 - Kartvizit mobil başlığı V38 kaynak düzenine uyarlandı. Menü, ortalanmış logo, sepet simgesi ve arama görünür. Kategoriler menüden açılır. Favicon eklendi.
+
+- Mobil kartvizit referansı uygulandı: ikonlu sabit başlık, Poppins, görsel öncelikli akış, sabit canlı fiyat, ardışık ürün bilgileri, yatay ilgili ürünler ve gruplu footer.

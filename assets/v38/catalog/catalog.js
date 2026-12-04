@@ -168,6 +168,8 @@ function showConfiguration(config) {
   share.type = 'button';
   const feedback = element('p');
   feedback.setAttribute('role', 'status');
+  const fixedPrice = element('strong');
+  const fixedPriceText = element('span');
   const priceBreakdown = element('dl', '', 'price-breakdown');
   const priceDetails = element('details', '', 'price-details');
   priceDetails.append(element('summary', 'Baskı ve tasarım seçimleri'), selections);
@@ -363,6 +365,8 @@ function showConfiguration(config) {
       return row;
     });
     price.textContent = currency.format(showAmount(total) / 100);
+    fixedPrice.textContent = price.textContent;
+    fixedPriceText.textContent = includeTax.checked ? 'Örnek fiyat · KDV dahil' : 'Örnek fiyat · KDV hariç';
     priceBreakdown.replaceChildren(...breakdown);
     selections.replaceChildren(...rows);
     fileField.hidden = !deliveryInputs[0].checked;
@@ -408,6 +412,11 @@ function showConfiguration(config) {
   mobilePriceLink.className = 'mobile-price-link';
   intro.append(mobilePriceLink);
   optionsPanel.append(intro, form);
+  const fixedBar = link('', '#kartvizit-fiyat-hesapla');
+  fixedBar.className = 'mobile-fixed-price';
+  fixedBar.append(fixedPriceText, fixedPrice, element('span', '⌃'));
+  document.body.append(fixedBar);
+  document.body.classList.add('has-mobile-price');
   content.replaceChildren(figure, optionsPanel, delivery);
 }
 
@@ -504,23 +513,25 @@ function initializeProductGuide() {
   const sections = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
   if (!sections.length || sections.some(section => !section)) return;
 
+  const stacked = matchMedia('(max-width: 760px)');
   function selectSection(hash) {
     const active = tabs.findIndex((tab, index) => tab.hash === hash || (hash === '#fiyat' && sections[index].id === 'ozellikler'));
     const selected = active < 0 ? 0 : active;
     tabs.forEach((tab, index) => {
-      sections[index].hidden = index !== selected;
+      sections[index].hidden = !stacked.matches && index !== selected;
       if (index === selected) tab.setAttribute('aria-current', 'location');
       else tab.removeAttribute('aria-current');
     });
   }
   selectSection(location.hash);
+  stacked.addEventListener('change', () => selectSection(location.hash));
   window.addEventListener('hashchange', () => selectSection(location.hash));
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href^="#"]');
     if (!link || (link.hash !== '#fiyat' && !tabs.some(tab => tab.hash === link.hash))) return;
     selectSection(link.hash);
-    if (navigation.contains(link)) {
+    if (navigation.contains(link) && !stacked.matches) {
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(null, '', link.hash);
     }
@@ -532,13 +543,34 @@ if (mobileMenu) {
   const header = mobileMenu.closest('header');
   mobileMenu.hidden = false;
   header.classList.add('mobile-menu-ready');
+  const searchToggle = header.querySelector('.store-mobile-search');
+  const searchField = header.querySelector('#store-search');
+  searchToggle.hidden = false;
+  function setSearch(open) {
+    header.classList.toggle('mobile-search-open', open);
+    searchToggle.setAttribute('aria-expanded', String(open));
+    searchToggle.setAttribute('aria-label', open ? 'Aramayı kapat' : 'Aramayı aç');
+    if (open) searchField.focus();
+  }
+  searchToggle.addEventListener('click', () => {
+    const open = searchToggle.getAttribute('aria-expanded') !== 'true';
+    setMenu(false);
+    setSearch(open);
+  });
   function setMenu(open) {
     mobileMenu.setAttribute('aria-expanded', String(open));
     mobileMenu.setAttribute('aria-label', open ? 'Ürün menüsünü kapat' : 'Ürün menüsünü aç');
     header.classList.toggle('mobile-menu-open', open);
   }
-  mobileMenu.addEventListener('click', () => setMenu(mobileMenu.getAttribute('aria-expanded') !== 'true'));
+  mobileMenu.addEventListener('click', () => {
+    setSearch(false);
+    setMenu(mobileMenu.getAttribute('aria-expanded') !== 'true');
+  });
   header.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && searchToggle.getAttribute('aria-expanded') === 'true') {
+      setSearch(false);
+      searchToggle.focus();
+    }
     if (event.key === 'Escape' && mobileMenu.getAttribute('aria-expanded') === 'true') {
       setMenu(false);
       mobileMenu.focus();

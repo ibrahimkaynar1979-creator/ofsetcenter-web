@@ -9,7 +9,7 @@
 <link rel="canonical" href="/standart-kartvizit.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/v38/catalog/catalog.css">
 <script defer src="assets/v38/catalog/catalog.js"></script>
 <link rel="icon" type="image/png" href="assets/v38/catalog/ofsetcenter-logo.png">
@@ -31,7 +31,8 @@
       <button>Ara</button>
     </form>
     <div class="store-actions">
-      <button type="button" data-preview-message="Giriş ve kayıt işlemleri önizlemede kapalı.">Giriş / Kayıt</button>
+      <button class="store-mobile-search" type="button" aria-label="Aramayı aç" aria-expanded="false" aria-controls="store-search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></button>
+      <button class="store-account" type="button" aria-label="Giriş / Kayıt" data-preview-message="Giriş ve kayıt işlemleri önizlemede kapalı."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2z"/></svg><span>Giriş / Kayıt</span></button>
       <button class="store-cart" type="button" aria-label="Sepetim" data-preview-message="Sepet önizlemede sipariş kabul etmiyor.">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 3h3l2.5 12h12l2.5-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg>
         <span class="store-cart-count" aria-hidden="true">0</span><span class="store-cart-label">Sepetim</span>
@@ -144,10 +145,10 @@
 </main>
 <footer class="store-footer"><div class="wrap">
   <a class="footer-brand" href="ofsetcenter-v38.html">Ofsetcenter</a>
-  <nav aria-label="Alt bölüm bağlantıları">
-    <a href="ofsetcenter-katalog.html">Ürün kataloğu</a>
-    <a href="#dosya">Baskı dosyası rehberi</a>
-    <a href="#sss">Yardım merkezi</a>
+  <nav class="footer-groups" aria-label="Alt bölüm bağlantıları">
+    <section><h2>Sık ziyaret edilenler</h2><a href="ofsetcenter-v38.html">Ana sayfa</a><a href="ofsetcenter-katalog.html">Ürün kataloğu</a><a href="#siparis">Nasıl sipariş verilir?</a></section>
+    <section><h2>Ürün bilgileri</h2><a href="#dosya">Baskı dosyası rehberi</a><a href="#sss">Sık sorulan sorular</a><a href="#fiyat">Fiyat ve teslimat</a></section>
+    <section><h2>Kartvizit çeşitleri</h2><a href="standart-kartvizit.html">Standart Kartvizit</a><a href="#alternatifler">Diğer kartvizitler</a></section>
   </nav>
 </div></footer>
 </body>
