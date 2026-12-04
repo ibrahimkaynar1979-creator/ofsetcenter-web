@@ -27,3 +27,5 @@
 - Önizleme KDV oranı, üretici fiyatı ve kargo entegrasyonunu gerçek satış verileriyle değiştir.
 
 - Mobil kartvizit düzenini 320, 390 ve 462 px genişliklerde tarayıcıda doğrula.
+
+- Mobil başlıkta menü ve aramayı tarayıcıda doğrula.

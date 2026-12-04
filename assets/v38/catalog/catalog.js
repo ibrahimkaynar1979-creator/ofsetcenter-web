@@ -527,6 +527,24 @@ function initializeProductGuide() {
   });
 }
 
+const mobileMenu = document.querySelector('.store-mobile-menu');
+if (mobileMenu) {
+  const header = mobileMenu.closest('header');
+  mobileMenu.hidden = false;
+  header.classList.add('mobile-menu-ready');
+  function setMenu(open) {
+    mobileMenu.setAttribute('aria-expanded', String(open));
+    mobileMenu.setAttribute('aria-label', open ? 'Ürün menüsünü kapat' : 'Ürün menüsünü aç');
+    header.classList.toggle('mobile-menu-open', open);
+  }
+  mobileMenu.addEventListener('click', () => setMenu(mobileMenu.getAttribute('aria-expanded') !== 'true'));
+  header.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobileMenu.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      mobileMenu.focus();
+    }
+  });
+}
 initializeProductGuide();
 start().catch(() => {
   if (!standardCardPage) setTitle('Katalog yüklenemedi');

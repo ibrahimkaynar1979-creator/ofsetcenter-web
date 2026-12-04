@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/v38/catalog/catalog.css">
 <script defer src="assets/v38/catalog/catalog.js"></script>
+<link rel="icon" type="image/png" href="assets/v38/catalog/ofsetcenter-logo.png">
 </head>
 <body class="product-store reference-layout refined-product">
 <header>
@@ -20,6 +21,9 @@
     <div><a href="#siparis">✉ İletişim</a><a href="#sss">◉ Yardım Merkezi</a></div>
   </nav></div>
   <div class="wrap store-masthead">
+    <button class="store-mobile-menu" type="button" aria-label="Ürün menüsünü aç" aria-controls="store-categories" aria-expanded="false" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
     <a class="store-logo" href="ofsetcenter-v38.html"><img src="assets/v38/catalog/ofsetcenter-logo.png" alt="Ofsetcenter ana sayfa"></a>
     <form class="store-search" action="ofsetcenter-katalog.html">
       <label class="visually-hidden" for="store-search">Ürün veya hizmet ara</label>
@@ -28,11 +32,14 @@
     </form>
     <div class="store-actions">
       <button type="button" data-preview-message="Giriş ve kayıt işlemleri önizlemede kapalı.">Giriş / Kayıt</button>
-      <button type="button" data-preview-message="Sepet önizlemede sipariş kabul etmiyor.">Sepetim</button>
+      <button class="store-cart" type="button" aria-label="Sepetim" data-preview-message="Sepet önizlemede sipariş kabul etmiyor.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 3h3l2.5 12h12l2.5-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg>
+        <span class="store-cart-count" aria-hidden="true">0</span><span class="store-cart-label">Sepetim</span>
+      </button>
       <a class="store-action" href="#content">Özel Teklif Al</a>
     </div>
   </div>
-  <nav class="wrap store-categories" aria-label="Ürün kategorileri">
+  <nav class="wrap store-categories" id="store-categories" aria-label="Ürün kategorileri">
     <a href="ofsetcenter-katalog.html">☰ Tüm Ürünler</a>
     <a href="ofsetcenter-katalog.html?kategori=Matbaa">Matbaa</a>
     <a href="ofsetcenter-katalog.html?kategori=Tabela%20%26%20Reklam">Tabela &amp; Reklam</a>
