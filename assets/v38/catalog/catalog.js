@@ -125,8 +125,20 @@ function showConfiguration(config) {
     ['Elde görünüm', 'kartvizit-elde.webp', 'Elde tutulan kartvizit'],
     ['Seçim önizlemesi', null, 'Ölçü, tasarım yönü ve baskı yüzü önizlemesi']
   ];
-  const buttons = gallery.map(([label], index) => {
-    const button = element('button', label);
+  const buttons = gallery.map(([label, file], index) => {
+    const button = element('button');
+    if (file) {
+      const thumbnail = element('img');
+      thumbnail.src = 'assets/v38/catalog/' + file;
+      thumbnail.alt = '';
+      thumbnail.width = thumbnail.height = 64;
+      button.append(thumbnail);
+    } else {
+      const icon = element('span', '', 'preview-tile');
+      icon.setAttribute('aria-hidden', 'true');
+      button.append(icon);
+    }
+    button.append(element('span', label));
     button.type = 'button';
     button.addEventListener('click', () => showView(index));
     views.append(button);
@@ -147,8 +159,9 @@ function showConfiguration(config) {
   figure.append(photo, preview, views, caption);
   showView(0);
 
-  const summary = element('section', '', 'card price-summary');
+  const summary = element('div', '', 'calculator-details');
   const price = element('p', '', 'configuration-price');
+  price.setAttribute('aria-label', 'Örnek toplam');
   price.setAttribute('role', 'status');
   const selections = element('dl', '', 'selection-summary');
   const share = element('button', 'Fiyatı paylaş', 'share-config');
@@ -157,8 +170,7 @@ function showConfiguration(config) {
   feedback.setAttribute('role', 'status');
   const priceDetails = element('details', '', 'price-details');
   priceDetails.append(element('summary', 'Fiyat ve seçim ayrıntıları'), selections);
-  summary.append(element('h2', 'Fiyat özeti'), price, priceDetails,
-    element('p', 'Test fiyatı. Satış tutarı üretici tarifesi onaylandığında belirlenecek.'), share, feedback);
+  summary.append(priceDetails, element('p', 'Önizleme fiyatı. Satış tutarı üretici tarifesi onaylandığında belirlenir.'));
 
   const form = element('form', '', 'card configuration');
   form.append(element('h2', 'Fiyat hesapla'));
@@ -308,7 +320,7 @@ function showConfiguration(config) {
       row.append(element('dt', name), element('dd', currency.format(amount / 100)));
       return row;
     });
-    price.textContent = 'Örnek toplam · ' + currency.format(total / 100);
+    price.textContent = currency.format(total / 100);
     selections.replaceChildren(...breakdown, ...rows);
     fileField.hidden = !deliveryInputs[0].checked;
     if (fileField.hidden) file.value = '';
@@ -341,8 +353,11 @@ function showConfiguration(config) {
   const formBar = element('div', '', 'calculator-bar');
   formHeading.before(formBar);
   formBar.append(formHeading, share);
-  formBar.after(price, feedback);
-  optionsPanel.append(document.querySelector('#product-intro'), form, summary);
+  const totalPanel = element('div', '', 'calculator-total');
+  totalPanel.append(element('span', 'Örnek toplam'), price);
+  formBar.after(totalPanel, feedback);
+  form.append(summary);
+  optionsPanel.append(document.querySelector('#product-intro'), form);
   content.replaceChildren(figure, optionsPanel, delivery);
 }
 

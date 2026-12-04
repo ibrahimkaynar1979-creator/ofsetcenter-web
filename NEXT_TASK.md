@@ -21,3 +21,5 @@
 - Kartvizit bölüm bağlantılarını ve sekmelerini mobil ve masaüstünde kontrol et.
 
 - Yenilenen kartvizit fiyat akışını ve galeriyi üretici verileriyle doğrula.
+
+- Kartvizit vitrinini mobil ve masaüstü tarayıcıda görsel olarak kontrol et.
