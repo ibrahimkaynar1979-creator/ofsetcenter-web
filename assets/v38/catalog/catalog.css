@@ -298,3 +298,14 @@ summary+ul{margin-top:.75rem}
 .reference-layout .store-footer .wrap{justify-content:space-between;padding-block:1.25rem}
 .reference-layout .store-footer a{color:white}
 .reference-layout .footer-brand{font-weight:800;text-decoration:none}
+
+.reference-layout .configuration>.configuration-price{margin:0 0 .55rem;padding:.55rem .7rem;background:#e9f7fb;border-radius:.4rem;color:#005d78;font-size:clamp(1.05rem,2vw,1.35rem);font-weight:800}
+.reference-layout .configuration>.configuration-price+[role=status]:empty{display:none}
+.reference-layout .configuration .quantity-comparison legend{float:none;width:auto;padding:0;margin-bottom:.35rem}
+.reference-layout .configuration .quantity-comparison .option-grid{margin-inline-start:0}
+.reference-layout .extra-options{border-top:1px solid #e2e9ee;padding-top:.65rem}
+.reference-layout .extra-options summary{margin-bottom:.45rem}
+.reference-layout .gallery-views{flex-wrap:wrap}
+.reference-layout .gallery-views button{flex:1 1 29%}
+.reference-layout .related img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:.5rem;display:block;margin-bottom:.65rem}
+.reference-layout #fiyat{margin-top:1.6rem}

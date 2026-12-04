@@ -114,31 +114,38 @@ function showConfiguration(config) {
   preview.append(sample);
   const figure = element('figure', '', 'product-figure');
   const photo = element('img', '', 'product-photo');
-  photo.src = 'assets/v38/catalog/standart-kartvizit.webp';
-  photo.alt = 'Ofsetcenter tasarımlı beyaz kartvizit destesi ve lacivert kart';
   photo.width = 800;
   photo.height = 800;
-  const caption = element('figcaption', 'Temsili ürün görseli');
+  const caption = element('figcaption');
   const views = element('div', '', 'gallery-views');
-  const photoButton = element('button', 'Ürün görseli');
-  const previewButton = element('button', 'Seçim önizlemesi');
-  photoButton.type = previewButton.type = 'button';
-  function showView(isPhoto) {
-    photo.hidden = !isPhoto;
-    preview.hidden = isPhoto;
-    photoButton.setAttribute('aria-pressed', String(isPhoto));
-    previewButton.setAttribute('aria-pressed', String(!isPhoto));
-    caption.textContent = isPhoto ? 'Temsili ürün görseli' : 'Ölçü, tasarım yönü ve baskı yüzü önizlemesi';
-  }
-  photoButton.addEventListener('click', () => showView(true));
-  previewButton.addEventListener('click', () => showView(false));
-  photo.addEventListener('error', () => {
-    showView(false);
-    photoButton.hidden = true;
+  const gallery = [
+    ['Ürün görseli', 'standart-kartvizit.webp', 'Ofsetcenter tasarımlı kartvizit destesi'],
+    ['Ön ve arka yüz', 'kartvizit-yuzler.webp', 'Kartvizitin ön ve arka yüzü'],
+    ['Kâğıt kenarı', 'kartvizit-kenar.webp', 'Kartvizit kâğıdının yakın çekim kenarı'],
+    ['Elde görünüm', 'kartvizit-elde.webp', 'Elde tutulan kartvizit'],
+    ['Seçim önizlemesi', null, 'Ölçü, tasarım yönü ve baskı yüzü önizlemesi']
+  ];
+  const buttons = gallery.map(([label], index) => {
+    const button = element('button', label);
+    button.type = 'button';
+    button.addEventListener('click', () => showView(index));
+    views.append(button);
+    return button;
   });
-  views.append(photoButton, previewButton);
+  function showView(index) {
+    const [, file, description] = gallery[index];
+    photo.hidden = !file;
+    preview.hidden = Boolean(file);
+    if (file) {
+      photo.alt = description;
+      photo.src = 'assets/v38/catalog/' + file;
+    }
+    buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    caption.textContent = file ? description + ' · Temsili görsel' : description;
+  }
+  photo.addEventListener('error', () => showView(gallery.length - 1));
   figure.append(photo, preview, views, caption);
-  showView(true);
+  showView(0);
 
   const summary = element('section', '', 'card price-summary');
   const price = element('p', '', 'configuration-price');
@@ -156,8 +163,10 @@ function showConfiguration(config) {
   const form = element('form', '', 'card configuration');
   form.append(element('h2', 'Fiyat hesapla'));
   const quantityPrices = [];
-  let quantityRows;
   const selects = [];
+  const mainOptions = [];
+  const extraOptions = element('details', '', 'extra-options');
+  extraOptions.append(element('summary', 'Ek seçenekler'));
   const fields = config.options.map(option => {
     const field = element('fieldset');
     field.dataset.option = option.id;
@@ -181,8 +190,11 @@ function showConfiguration(config) {
       choices.append(label);
       return input;
     });
-    if (option.id === 'quantity') quantityRows = choices;
-    {
+    if (option.id === 'quantity') {
+      field.className = 'quantity-comparison';
+      legend.textContent = 'Adet ve örnek fiyat';
+      field.append(choices);
+    } else {
       const select = element('select', '', 'print-select');
       select.setAttribute('aria-labelledby', legend.id);
       for (const [index, value] of option.values.entries()) {
@@ -197,17 +209,13 @@ function showConfiguration(config) {
       field.append(select);
     }
     if (option.id === 'check') field.append(element('p', 'Ölçü, taşma payı ve çözünürlük için teknik dosya kontrolü.', 'field-note'));
-    form.append(field);
+    if (['orientation', 'finish', 'check'].includes(option.id)) extraOptions.append(field);
+    else mainOptions.push(field);
     return inputs;
   });
-  const comparison = element('fieldset', '', 'quantity-comparison');
-  comparison.append(element('legend', 'Adet ve örnek fiyat karşılaştırması'), quantityRows);
-  comparison.addEventListener('change', () => {
-    const quantityField = config.options.findIndex(option => option.id === 'quantity');
-    const selected = fields[quantityField].find(input => input.checked);
-    fields[quantityField].forEach(input => { input.checked = input === selected; });
-  });
-  form.append(comparison);
+  const mainOrder = ['method', 'size', 'paper', 'print', 'quantity'];
+  for (const id of mainOrder) form.append(mainOptions.find(field => field.dataset.option === id));
+  form.append(extraOptions);
   const delivery = element('section', '', 'card design-delivery');
   delivery.id = 'tasarim-yontemi';
   delivery.append(element('h2', 'Nasıl sipariş vermek istersiniz?'));
@@ -215,9 +223,9 @@ function showConfiguration(config) {
   methods.append(element('legend', 'Tasarım teslim yöntemi', 'visually-hidden'));
   const deliveryChoices = element('div', '', 'option-grid');
   const deliveryOptions = [
-    ['Dosyamı yükle', 'Baskıya hazır dosyanızı cihazınızdan seçin.'],
-    ['Dosyamı sonra yükle', 'Dosya seçmeden baskı ayarlarınızı hazırlayın.'],
-    ['Tasarım desteği al', 'Tasarım hizmetini fiyat hesabına ekleyin.']
+    ['Dosyam hazır', 'Baskıya hazır dosyanızı cihazınızdan seçin.'],
+    ['Dosyayı sonra ileteceğim', 'Baskı ayarlarınızı şimdi hazırlayın.'],
+    ['Tasarım desteği istiyorum', 'Tasarım hizmetini fiyat hesabına ekleyin.']
   ];
   const deliveryInputs = deliveryOptions.map(([name, description], index) => {
     const input = element('input');
@@ -234,21 +242,6 @@ function showConfiguration(config) {
     deliveryChoices.append(label);
     return input;
   });
-  for (const [label, description, icon, order] of [
-    ['Tasarım seç', 'Hazır şablonlardan bir tasarımla başlayın.', '▧', '0'],
-    ['Online tasarla', 'Kartvizitinizi tasarım stüdyosunda düzenleyin.', '▣', '3']
-  ]) {
-    const button = element('button', '', 'delivery-preview');
-    button.type = 'button';
-    button.style.order = order;
-    button.dataset.previewMessage = label + ' özelliği önizlemede hazırlık aşamasında.';
-    const symbol = element('span', icon, 'delivery-icon');
-    symbol.setAttribute('aria-hidden', 'true');
-    const copy = element('span', '', 'delivery-copy');
-    copy.append(element('strong', label), element('span', description));
-    button.append(symbol, copy);
-    deliveryChoices.append(button);
-  }
   methods.append(deliveryChoices);
   const fileField = element('div');
   const file = element('input');
@@ -348,6 +341,7 @@ function showConfiguration(config) {
   const formBar = element('div', '', 'calculator-bar');
   formHeading.before(formBar);
   formBar.append(formHeading, share);
+  formBar.after(price, feedback);
   optionsPanel.append(document.querySelector('#product-intro'), form, summary);
   content.replaceChildren(figure, optionsPanel, delivery);
 }
@@ -446,7 +440,7 @@ function initializeProductGuide() {
   if (!sections.length || sections.some(section => !section)) return;
 
   function selectSection(hash) {
-    const active = tabs.findIndex(tab => tab.hash === hash);
+    const active = tabs.findIndex((tab, index) => tab.hash === hash || (hash === '#fiyat' && sections[index].id === 'ozellikler'));
     const selected = active < 0 ? 0 : active;
     tabs.forEach((tab, index) => {
       sections[index].hidden = index !== selected;
@@ -459,7 +453,7 @@ function initializeProductGuide() {
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href^="#"]');
-    if (!link || !tabs.some(tab => tab.hash === link.hash)) return;
+    if (!link || (link.hash !== '#fiyat' && !tabs.some(tab => tab.hash === link.hash))) return;
     selectSection(link.hash);
     if (navigation.contains(link)) {
       event.preventDefault();

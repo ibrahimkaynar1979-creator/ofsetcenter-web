@@ -19,3 +19,5 @@
 - Ürün ekranının üst bölümünü ve üç sütunlu alanını iki onay görseliyle masaüstünde karşılaştır.
 
 - Kartvizit bölüm bağlantılarını ve sekmelerini mobil ve masaüstünde kontrol et.
+
+- Yenilenen kartvizit fiyat akışını ve galeriyi üretici verileriyle doğrula.

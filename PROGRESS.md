@@ -41,3 +41,5 @@
 - V38 üst bölümünün sırası ürün sayfasına uygulandı. Ürün alanının sütun oranları ve tasarım kartlarının yerleşimi gönderilen referansa uyarlandı. Önizlemede çalışmayan ticari özellikler bilgi mesajıyla işaretlendi.
 
 - Kartvizit devamına sekmeli ürün içeriği, ilgili ürünler ve kurumsal alt bölüm eklendi. İçerik kaynak HTML'de erişilebilir ve bölüm bağlantıları doğrudan açılabilir.
+
+- Kartvizit sayfasında canlı toplam üste taşındı, adet seçimi fiyat satırlarında birleştirildi, ek ayarlar ve teslim seçenekleri sadeleştirildi. Ürün galerisi, ilgili ürün görselleri ve beş sekmeli rehber eklendi.
