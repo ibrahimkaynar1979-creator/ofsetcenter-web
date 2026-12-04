@@ -47,3 +47,5 @@
 - Kartvizit vitrini ürün küçük görselleri, birleşik fiyat paneli, kompakt teslim seçenekleri ve daha dengeli alt bölümlerle yenilendi. V38 başlık ve ürün işlevleri korundu.
 
 - Beş teslim kartı geri getirildi. Standart Kartvizit fiyatı birim maliyet, hizmetler, örnek KDV, kargo durumu ve paylaşılabilir KDV görünümüyle genişletildi.
+
+- 462 px mobil ekran görüntülerine göre ürün başlığı galeri önüne, fiyat kısayolu başlığa alındı. Küçük görseller tek sıraya, bilgi sekmeleri yatay şeride, ilgili ürünler kompakt listeye geçirildi.

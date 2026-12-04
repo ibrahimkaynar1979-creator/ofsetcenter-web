@@ -372,3 +372,27 @@ summary+ul{margin-top:.75rem}
 .refined-product .price-breakdown div{display:flex;justify-content:space-between;gap:.65rem;padding:.22rem 0;font-size:.88rem}
 .refined-product .price-breakdown dd{margin:0;text-align:right;font-weight:650}
 .refined-product .price-breakdown div:last-child{border-top:1px solid #d4e4ee;margin-top:.35rem;padding-top:.55rem;font-weight:800}
+
+.refined-product .mobile-price-link{display:none}
+@media(max-width:48rem){
+  .refined-product .product-detail{grid-template-areas:"intro" "visual" "calculator" "delivery"}
+  .refined-product .product-calculator{display:contents}
+  .refined-product .product-intro{grid-area:intro;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin:0;padding:0;gap:.55rem}
+  .refined-product .product-intro>div{grid-column:1/-1}
+  .refined-product .product-intro>a{padding:0}
+  .refined-product .product-intro .mobile-price-link{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.4rem .85rem;border-radius:.5rem;background:var(--oc-navy);color:white;text-decoration:none;font-weight:700}
+  .refined-product .configuration{grid-area:calculator;scroll-margin-top:1rem}
+  .refined-product .product-photo,.refined-product .card-preview{aspect-ratio:16/11}
+  .refined-product .gallery-views{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .refined-product .gallery-views button{font-size:.7rem;min-width:0;overflow-wrap:anywhere}
+  .refined-product .guide-nav{flex-wrap:nowrap;overflow-x:auto}
+  .refined-product .guide-nav a{flex:none;white-space:nowrap;min-height:2.75rem}
+  .refined-product .related .card{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:.7rem}
+  .refined-product .related img{grid-row:1/3;margin:0;align-self:center;aspect-ratio:1}
+  .refined-product .related strong,.refined-product .related p{margin-inline:0}
+  .refined-product .related p{font-size:.86rem;line-height:1.4;margin-top:.2rem}
+}
+@media(max-width:23rem){
+  .refined-product .product-intro h1{font-size:1.25rem}
+  .refined-product .gallery-views button{font-size:.65rem}
+}

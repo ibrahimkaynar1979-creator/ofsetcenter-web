@@ -402,7 +402,12 @@ function showConfiguration(config) {
   totalPanel.append(element('span', 'Örnek toplam'), price);
   formBar.after(totalPanel, taxLabel, feedback);
   form.append(summary);
-  optionsPanel.append(document.querySelector('#product-intro'), form);
+  const intro = document.querySelector('#product-intro');
+  form.id = 'kartvizit-fiyat-hesapla';
+  const mobilePriceLink = link('Fiyatı hesapla', '#kartvizit-fiyat-hesapla');
+  mobilePriceLink.className = 'mobile-price-link';
+  intro.append(mobilePriceLink);
+  optionsPanel.append(intro, form);
   content.replaceChildren(figure, optionsPanel, delivery);
 }
 

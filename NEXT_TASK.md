@@ -25,3 +25,5 @@
 - Kartvizit vitrinini mobil ve masaüstü tarayıcıda görsel olarak kontrol et.
 
 - Önizleme KDV oranı, üretici fiyatı ve kargo entegrasyonunu gerçek satış verileriyle değiştir.
+
+- Mobil kartvizit düzenini 320, 390 ve 462 px genişliklerde tarayıcıda doğrula.
