@@ -31,3 +31,5 @@
 - Mobil başlıkta menü ve aramayı tarayıcıda doğrula.
 
 - Mobil fiyat çubuğunu ve ikona bağlı aramayı 462 px ekran genişliğinde tarayıcıda doğrula. Kargo, yorumlar ve ödeme alanları gerçek veriler bekliyor.
+
+- Ofsetcenter iletişim, sosyal hesap, ödeme, kargo ve ETBİS bilgileri doğrulandığında footer’a ekle.

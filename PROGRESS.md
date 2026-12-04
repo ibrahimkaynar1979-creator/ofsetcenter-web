@@ -53,3 +53,5 @@
 - Kartvizit mobil başlığı V38 kaynak düzenine uyarlandı. Menü, ortalanmış logo, sepet simgesi ve arama görünür. Kategoriler menüden açılır. Favicon eklendi.
 
 - Mobil kartvizit referansı uygulandı: ikonlu sabit başlık, Poppins, görsel öncelikli akış, sabit canlı fiyat, ardışık ürün bilgileri, yatay ilgili ürünler ve gruplu footer.
+
+- Mobil logo büyütüldü. Footer dört gruba ayrıldı ve referansın başlık, ayırıcı ve alt bilgi düzeni uygulandı.
